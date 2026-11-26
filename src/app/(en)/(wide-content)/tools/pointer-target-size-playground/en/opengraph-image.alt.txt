@@ -1,0 +1,1 @@
+uga.dev Pointer Target Size Playground Check whether your target size meets guidelines such as WCAG. Adjust the size and spacing and see if taps and clicks land on your own device.

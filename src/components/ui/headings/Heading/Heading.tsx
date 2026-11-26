@@ -13,7 +13,7 @@ export const Heading = ({ level = 2, keepUseMarginTop = false, ...props }: Reado
   return (
     <TagName
       className={clsx([
-        'mb-paragraph font-bold leading-snug',
+        'not-last:mb-paragraph font-bold leading-snug',
         keepUseMarginTop === true
           ? 'mt-heading-top'
           : [

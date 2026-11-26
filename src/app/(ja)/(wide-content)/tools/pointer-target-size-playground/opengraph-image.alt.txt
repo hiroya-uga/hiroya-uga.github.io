@@ -1,0 +1,1 @@
+uga.dev Pointer Target Size Playground ターゲットのサイズがWCAGなどの基準を満たすかを確認できます。大きさや間隔を変えながら、タップやクリックが成功するか実機で確認してみましょう。

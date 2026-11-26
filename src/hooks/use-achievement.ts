@@ -52,6 +52,12 @@ export const ACHIEVEMENTS = {
     description: 'Unicode Playground で1書記素・10コードポイント以上の文字を入力した。',
     hidden: { symbol: true },
   },
+  'center-the-target-and-switch': {
+    symbol: '🎯',
+    title: '目標をセンターに入れてスイッチ',
+    description: 'Pointer Target Size Playground のランダム表示で、キーボードを使わずに10回連続で押せた。',
+    hidden: { title: true, description: true },
+  },
   // 無限数独（ナンプレ）
   'worth-not-quitting': {
     symbol: '💯',

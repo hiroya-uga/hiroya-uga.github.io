@@ -146,6 +146,7 @@ export const TOOLS_LINK_LIST: Record<string, ToolPage[]> = {
     { emoji: '📏', pathname: '/tools/css-units' },
     { emoji: '', pathname: '/tools/dom-events-watcher' },
     { emoji: '👆', pathname: '/tools/touch-event-touches' },
+    { emoji: '🎯', pathname: '/tools/pointer-target-size-playground' },
     { emoji: '⌨', pathname: '/tools/keyboard-event' },
     { emoji: '♾️', pathname: '/tools/kaprekar-number' },
     { emoji: '文', pathname: '/tools/render-text-in-react', noPickup: true },

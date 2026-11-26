@@ -500,6 +500,25 @@ export const SEO: Record<
     title: 'TouchEvent.touches Playground',
     description: 'デバイスのタッチ操作が利用可能か、何本の指でタッチできるのかをテストできます。',
   },
+  '/tools/pointer-target-size-playground': {
+    title: 'Pointer Target Size Playground',
+    description:
+      'ターゲットのサイズがWCAGなどの基準を満たすかを確認できます。\n大きさや間隔を変えながら、タップやクリックが成功するか実機で確認してみましょう。',
+    languages: {
+      ja: '/tools/pointer-target-size-playground',
+      en: '/tools/pointer-target-size-playground/en',
+    },
+  },
+  '/tools/pointer-target-size-playground/en': {
+    title: 'Pointer Target Size Playground',
+    description:
+      'Check whether your target size meets guidelines such as WCAG.\nAdjust the size and spacing and see if taps and clicks land on your own device.',
+    languages: {
+      ja: '/tools/pointer-target-size-playground',
+      en: '/tools/pointer-target-size-playground/en',
+    },
+    locale: 'en_US',
+  },
   '/tools/unicode-playground': {
     title: 'Unicode Playground',
     afterSubTitle: '絵文字・サロゲートペア・ZWJシーケンスを解析できるツール',
