@@ -1,3 +1,5 @@
+import { useId } from 'react';
+
 interface Bookmark {
   href: string;
   title: string;
@@ -96,39 +98,39 @@ const linkList = bookmarks.toSorted((a, b) => {
 });
 
 export const BookMarkSection = () => {
+  const id = useId();
+
   return (
     <>
       <h2>Bookmarks</h2>
 
-      <p className="w640:mb-7 mb-3.5">外部サイトへのリンク集です。</p>
+      <p>外部サイトへのリンク集です。</p>
 
-      <ul className="@container w500:grid-cols-2 w640:mt-7 w640:gap-20PX w768:grid-cols-3 w640:text-sm w640:leading-21px leading-18px gap-16PX mb-2 grid text-xs">
+      <ul className="@container w500:grid-cols-2 w640:mt-7 w768:grid-cols-3 gap-16PX mt-3.5 grid">
         {linkList.map(({ title, href, japanese, ...prop }) => {
           return (
-            <li key={href} className="grid min-h-[calc(1em+1em*2*1.5)] break-all">
-              <div className="min-h-60px @w280:flex">
-                <a
-                  href={href}
-                  {...prop}
-                  className="bg-panel-primary hover:bg-panel-primary-hover border-primary transition-bg @w280:rounded-l @w280:rounded-r-none @w280:last:rounded-r group grid grow content-center rounded-t border px-3 py-1.5 no-underline last:rounded focus:relative focus:z-10"
-                >
-                  <span className="group-hover:underline">{title}</span>
-                  <span className="text-secondary text-2xs leading-18px inline-block no-underline">
-                    {new URL(href).hostname}
+            <li
+              key={href}
+              className="min-h-60px bg-secondary px-12PX pt-8PX pb-10px grid grid-rows-[auto_1fr_auto] rounded-md"
+            >
+              <div className="text-14px">
+                <a href={href} {...prop} className="group font-bold no-underline" aria-describedby={`${id}-${title}`}>
+                  <span aria-hidden="true" className="mr-8PX select-none">
+                    🔗
                   </span>
-                </a>{' '}
+                  <span className="group-hover:underline">{title}</span>
+                </a>
                 {japanese && (
-                  <span className="@w280:-left-1PX @w280:top-0 -top-1PX group relative flex shrink-0">
-                    <a
-                      href={japanese}
-                      className="border-primary bg-(--x-color-background-tertiary) hover:bg-(--x-color-background-tertiary-hover) transition-bg @w280:rounded-r @w280:rounded-none @w280:py-0 flex grow items-center rounded-b border p-2"
-                      aria-label={`日本語訳：${title}`}
-                    >
+                  <span className="ml-8PX">
+                    [
+                    <a href={japanese} className="no-underline hover:underline" aria-label={`日本語訳：${title}`}>
                       日本語訳
                     </a>
+                    ]
                   </span>
                 )}
               </div>
+              <div className="text-secondary text-10px break-all no-underline">{new URL(href).hostname}</div>
             </li>
           );
         })}

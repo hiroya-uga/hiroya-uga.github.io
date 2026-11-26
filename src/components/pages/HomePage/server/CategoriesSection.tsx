@@ -61,7 +61,7 @@ const ArticleListForTop = async () => {
             <Link href={article.pathname} className="group flex flex-col rounded-sm no-underline">
               <div className="bg-primary aspect-1200/630 not-dark:rounded-b-none overflow-hidden rounded-sm">
                 {thumbnail !== undefined && (
-                  <Picture src={thumbnail} alt="" width={1200} height={630} className="block size-full object-cover" />
+                  <Picture src={thumbnail} alt="" width={600} height={315} className="block size-full object-cover" />
                 )}
               </div>
               <div className="px-1PX not-dark:bg-primary not-dark:px-8PX grow pt-1.5">
