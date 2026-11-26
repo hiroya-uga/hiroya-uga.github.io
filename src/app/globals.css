@@ -216,6 +216,7 @@
 
   --max-width-dialog: min(48rem, 90%);
   --max-width-content: 60rem;
+  --max-width-content-narrow: max(40rem, 40vw);
   --max-width-structure: 90rem;
 
   --spacing-share-buttons: var(--x-spacing-share-buttons);

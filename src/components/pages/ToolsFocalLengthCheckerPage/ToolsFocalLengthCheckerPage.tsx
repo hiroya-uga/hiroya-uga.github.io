@@ -10,7 +10,7 @@ export const ToolsFocalLengthCheckerPage = (props: Metadata) => {
   return (
     <>
       <div className="px-content-inline pwa:hidden">
-        <div className="mx-auto max-w-[max(40rem,40vw)]">
+        <div className="max-w-content-narrow mx-auto">
           <PageTitle {...props}>
             <p className="mt-4">このツールはインストール版が利用できます。</p>
             <p>
@@ -23,7 +23,7 @@ export const ToolsFocalLengthCheckerPage = (props: Metadata) => {
       <FocalLengthChecker />
 
       <div className="px-content-inline pwa:hidden mt-20">
-        <div className="@container mx-auto max-w-[max(40rem,40vw)]">
+        <div className="@container max-w-content-narrow mx-auto">
           <h2 className="mb-10 text-center text-2xl font-bold leading-snug" id={HOW_TO_USE_ID}>
             使い方
           </h2>

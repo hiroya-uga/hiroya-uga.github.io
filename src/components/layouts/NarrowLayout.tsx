@@ -7,7 +7,7 @@ export const NarrowLayout = ({ children }: { children: React.ReactNode }) => {
       <GlobalHeader />
 
       <main className="px-content-inline">
-        <div className="mx-auto max-w-[max(40rem,40vw)]">{children}</div>
+        <div className="max-w-content-narrow mx-auto">{children}</div>
       </main>
 
       <GlobalFooter />
