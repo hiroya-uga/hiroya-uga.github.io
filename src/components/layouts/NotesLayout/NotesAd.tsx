@@ -35,6 +35,15 @@ const ADS: Ad[] = [
       '1404x180': '/notes/images/firefly-generated-a11y-contrast-1404x180.webp',
     },
   },
+  {
+    href: '/tools/git-cd/',
+    alt: 'git-cd ローカルリポジトリを、すばやく横断移動',
+    sources: {
+      '240x60': '/notes/images/chatgpt-git-cd-banner-240x60.webp',
+      '504x84': '/notes/images/chatgpt-git-cd-banner-504x84.webp',
+      '1404x180': '/notes/images/chatgpt-git-cd-banner-1404x180.webp',
+    },
+  },
 ];
 
 let clientAdIndex: number | null = null;
