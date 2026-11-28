@@ -651,9 +651,9 @@ const overrideHeadingExtension: TokenizerAndRendererExtension = {
     headingDefs.set(currentFilePath, headings);
 
     const inner = marked.parseInline(t.text, { async: false }) as string;
-    const plainText = escapeHtml(inner.replace(/<[^>]+>/g, ''));
+    const plainText = inner.replace(/<[^>]+>/g, '');
     const label = `「${plainText}」へのパーマリンク`;
-    const anchor = `<a href="#${id}" class="anchor" title="ページ内リンク"><span>${label}</span></a>`;
+    const anchor = `<p class="permalink"><a href="#${id}" class="anchor" title="ページ内リンク"><span>${label}</span></a></p>`;
     const heading = `<h${t.depth} id="${id}">${inner}</h${t.depth}>`;
 
     return `<div class="heading-wrapper">${heading}${anchor}</div>`;

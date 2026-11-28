@@ -98,6 +98,10 @@
     [class~="codeblock"] {
       contain: inline-size;
     }
+
+    [class~="heading-wrapper"] [class~="permalink"] {
+      text-align: right;
+    }
   }
 
   @layer base {
@@ -171,11 +175,16 @@
       margin-top: 1lh;
     }
 
-    :is(h2, h3, h4, h5, h6) {
+    [class~="heading-wrapper"],
+    [aria-labelledby="footnotes"] h2 {
       margin: 2lh 0 0;
+
+      [class~="permalink"] {
+        font-size: max(calc(10 / 16 / var(--font-zoom-base) * 1rem), 10px);
+      }
     }
 
-    :is(h2, h3, h4, h5, h6) + :is(h2, h3, h4, h5, h6) {
+    [class~="heading-wrapper"] + [class~="heading-wrapper"] {
       margin: 1lh 0 0;
     }
 
@@ -639,11 +648,17 @@
   .content {
     padding: 0 var(--x-padding-inline);
 
-    :is(h2, h3, h4, h5, h6) {
+    [class~="heading-wrapper"],
+    [aria-labelledby="footnotes"] h2 {
       margin: var(--x-heading-margin);
+
+      [class~="permalink"] {
+        margin: 0.25rem 0 0;
+        font-size: 0.75rem;
+      }
     }
 
-    :is(h2, h3, h4, h5, h6) + :is(h2, h3, h4, h5, h6) {
+    [class~="heading-wrapper"] + [class~="heading-wrapper"] {
       margin-top: 1rlh;
     }
 
@@ -656,10 +671,6 @@
       font-size: 1.5rem;
       background: var(--x-nav-base);
       border: 1px solid var(--x-border);
-
-      + h3 {
-        margin-top: 0;
-      }
     }
 
     h3 {
@@ -667,6 +678,10 @@
       font-size: 1.125rem;
       font-weight: bold;
       border-bottom: 1px solid var(--x-border);
+    }
+
+    [class~="heading-wrapper"]:has(h2) + [class~="heading-wrapper"]:has(h3) {
+      margin-top: 0;
     }
 
     thead {
@@ -686,7 +701,7 @@
         margin: 0.35lh 0 0;
       }
 
-      > :is(h2, h3) + p {
+      > [class~="heading-wrapper"]:has(:is(h2, h3)) + p {
         margin-top: 0.5lh;
       }
 
@@ -694,11 +709,11 @@
         margin: 1lh 0 0;
       }
 
-      > :is(h2, h3, h4, h5) + [class~="table-container"] {
+      > [class~="heading-wrapper"] + [class~="table-container"] {
         margin: 0.75lh calc(var(--x-padding-inline) * -1) 0;
       }
 
-      > h2:first-child {
+      > [class~="heading-wrapper"]:has(h2):first-child {
         margin-top: 0;
       }
     }
@@ -818,7 +833,7 @@
     margin: 1lh 0 0;
   }
 
-  .content:has(> div:not([class]) > h2:last-child) > .children {
+  .content:has(> div:not([class]) > [class~="heading-wrapper"]:has(h2):last-child) > .children {
     margin-top: 0.35lh;
   }
 
@@ -1016,11 +1031,17 @@
   }
 
   .content {
-    :is(h2, h3, h4, h5, h6) {
+    [class~="heading-wrapper"],
+    [aria-labelledby="footnotes"] h2 {
       margin: var(--x-heading-margin);
+
+      [class~="permalink"] {
+        margin: 0.25rem 0 0;
+        font-size: 0.875rem;
+      }
     }
 
-    :is(h2, h3, h4, h5, h6) + :is(h2, h3, h4, h5, h6) {
+    [class~="heading-wrapper"] + [class~="heading-wrapper"] {
       margin-top: 1rlh;
     }
 
@@ -1033,10 +1054,6 @@
       font-size: 1.5rem;
       background: var(--x-nav-base);
       border: 1px solid var(--x-border);
-
-      + h3 {
-        margin-top: 0;
-      }
     }
 
     h3 {
@@ -1044,6 +1061,10 @@
       font-size: 1.125rem;
       font-weight: bold;
       border-bottom: 1px solid var(--x-border);
+    }
+
+    [class~="heading-wrapper"]:has(h2) + [class~="heading-wrapper"]:has(h3) {
+      margin-top: 0;
     }
 
     video {
@@ -1059,7 +1080,7 @@
         margin: 0.35lh 0 0;
       }
 
-      > :is(h2, h3) + p {
+      > [class~="heading-wrapper"]:has(:is(h2, h3)) + p {
         margin-top: 0.5lh;
       }
 
@@ -1067,7 +1088,7 @@
         margin: 1lh 0 0;
       }
 
-      > h2:first-child {
+      > [class~="heading-wrapper"]:has(h2):first-child {
         margin-top: 0;
       }
     }
@@ -1166,7 +1187,7 @@
     margin: 1lh 0 0;
   }
 
-  .content:has(> div:not([class]) > h2:last-child) > .children {
+  .content:has(> div:not([class]) > [class~="heading-wrapper"]:has(h2):last-child) > .children {
     margin-top: 0.35lh;
   }
 
@@ -1226,18 +1247,6 @@
 
   .body {
     grid-row: 3 / 4;
-  }
-
-  .content {
-    div:not([class]) {
-      > h2:first-child {
-        margin: var(--x-heading-margin);
-      }
-
-      > [class~="table-container"] {
-        /* margin-inline: calc(var(--x-padding-inline) * -1); */
-      }
-    }
   }
 }
 
@@ -1346,27 +1355,106 @@
       margin: 1.5rlh 0 0;
     }
 
-    h2 {
+    [class~="heading-wrapper"] {
+      position: relative;
+      z-index: 0;
+      font-size: var(--x-heading-font-size);
+
+      [class~="permalink"] {
+        position: absolute;
+        top: 0;
+        left: calc(var(--x-heading-font-size) * -1.625);
+        z-index: -1;
+        margin: 0;
+
+        [class~="anchor"] {
+          display: grid;
+          place-items: center;
+          width: calc(var(--x-heading-font-size) * 1.875);
+          height: calc(var(--x-heading-font-size) * 1.875);
+          font-size: 80%;
+          line-height: 1;
+          border-radius: 50%;
+
+          span {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            white-space: nowrap;
+            clip-path: inset(50%);
+          }
+
+          &::before {
+            font-weight: normal;
+            content: "§";
+            opacity: 0.5;
+            transition: opacity 0.3s ease-out;
+          }
+
+          &:focus::before {
+            opacity: 1;
+          }
+        }
+
+        @media (hover: hover) {
+          &:hover [class~="anchor"]::before {
+            opacity: 1;
+          }
+        }
+      }
+
+      &:has(h2) {
+        --x-heading-font-size: 1.875rem;
+      }
+      &:has(h3) {
+        --x-heading-font-size: 1.5rem;
+      }
+      &:has(h4) {
+        --x-heading-font-size: 1.25rem;
+      }
+      &:has(h5) {
+        --x-heading-font-size: 1.125rem;
+      }
+      &:has(h6) {
+        --x-heading-font-size: 1rem;
+      }
+
+      + [class~="heading-wrapper"] {
+        margin-top: 1rlh;
+      }
+
+      + :is(p, ul, ol) {
+        margin-top: 1lh;
+      }
+    }
+
+    :where(h2, h3, h4, h5, h6) {
+      font-size: inherit;
+    }
+
+    [class~="heading-wrapper"]:has(h2) {
+      margin: 1.5lh 0 0 calc(var(--x-section-padding-left) * -1);
+    }
+
+    [aria-labelledby="footnotes"] h2 {
       margin: 1.5lh 0 0 calc(var(--x-section-padding-left) * -1);
       font-size: 1.875rem;
     }
 
-    h3 {
+    [class~="heading-wrapper"]:has(h3) {
       margin: 2lh 0 0 -1px;
-      font-size: 1.5rem;
     }
 
-    h4 {
+    [class~="heading-wrapper"]:has(h4) {
       margin: 2lh 0 0;
-      font-size: 1.25rem;
     }
 
-    h5 {
+    [class~="heading-wrapper"]:has(h5) {
       margin: 2lh 0 0;
-      font-size: 1.125rem;
     }
 
-    h6 {
+    [class~="heading-wrapper"]:has(h6) {
       margin: 2lh 0 0;
       font-weight: bold;
     }
@@ -1486,14 +1574,6 @@
         &::after {
           content: "`";
         }
-      }
-
-      + :is(h3, h4, h5, h6) {
-        margin-top: 1rlh;
-      }
-
-      + :is(p, ul, ol) {
-        margin-top: 1lh;
       }
     }
 
@@ -1663,7 +1743,7 @@
       margin: 1lh 0 0;
     }
 
-    .content:has(> div:not([class]) > h2:last-child) > .children {
+    .content:has(> div:not([class]) > [class~="heading-wrapper"]:has(h2):last-child) > .children {
       margin-top: 0.35lh;
     }
 

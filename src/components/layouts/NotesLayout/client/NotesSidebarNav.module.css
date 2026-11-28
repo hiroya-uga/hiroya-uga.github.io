@@ -340,16 +340,7 @@
 /** Wide Screen: 本体と揃ったトンマナ */
 @media screen and (90rem <= width) {
   .root {
-    position: sticky;
-    top: 3.625rem;
-    left: 0;
-    width: 100%;
-    max-height: 100dvh;
-    padding: 0 14px 3.625rem 24px;
-    overflow: auto;
-    scrollbar-gutter: stable;
     font-size: 0.875rem;
-    scrollbar-color: var(--x-color) transparent;
 
     .top {
       margin: 1rem 0;
