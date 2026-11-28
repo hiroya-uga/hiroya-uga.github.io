@@ -88,13 +88,24 @@ const bookmarks: Bookmark[] = [
   },
 ];
 
+const getTld = (href: string) => {
+  const { hostname } = new URL(href);
+
+  if (hostname.endsWith('.co.jp')) {
+    return hostname.split('.').slice(-3).join('.');
+  }
+
+  return hostname.split('.').slice(-2).join('.');
+};
+
 const linkList = bookmarks.toSorted((a, b) => {
-  const aUrl = new URL(a.href);
-  const bUrl = new URL(b.href);
-  if (aUrl.origin === bUrl.origin) {
+  const aHost = getTld(a.href);
+  const bHost = getTld(b.href);
+
+  if (aHost === bHost) {
     return a.title.localeCompare(b.title);
   }
-  return a.href.localeCompare(b.href);
+  return aHost.localeCompare(bHost);
 });
 
 export const BookMarkSection = () => {
