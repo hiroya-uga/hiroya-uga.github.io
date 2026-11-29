@@ -1274,8 +1274,7 @@
 
   .meta {
     grid-row: 2 / 3;
-    /* padding: 0 0 0 var(--x-section-padding-left); */
-    padding: 0 0 0 2px;
+    padding: 0 0 0 3px;
     margin: 0 0 0.75lh;
 
     .date {
@@ -1338,12 +1337,7 @@
 
   .body {
     grid-row: 3 / 4;
-  }
-
-  .content > div:not([class]),
-  .children,
-  .content [role="note"] {
-    padding: 0 0 0 var(--x-section-padding-left);
+    padding: 0 0 0 32px; /* padding + 32px + 56px (gap) */
   }
 
   .content {
@@ -1412,6 +1406,7 @@
       }
       &:has(h4) {
         --x-heading-font-size: 1.25rem;
+        border-bottom: 1px solid var(--x-border);
       }
       &:has(h5) {
         --x-heading-font-size: 1.125rem;
@@ -1433,12 +1428,13 @@
       font-size: inherit;
     }
 
-    [class~="heading-wrapper"]:has(h2) {
-      margin: 1.5lh 0 0 calc(var(--x-section-padding-left) * -1);
+    [class~="heading-wrapper"]:has(h2),
+    [aria-labelledby="footnotes"] h2 {
+      margin: 1.5lh 0 0 0;
+      border-bottom: 1px solid var(--x-border);
     }
 
     [aria-labelledby="footnotes"] h2 {
-      margin: 1.5lh 0 0 calc(var(--x-section-padding-left) * -1);
       font-size: 1.875rem;
     }
 
@@ -1601,6 +1597,7 @@
 
       thead {
         th {
+          padding: 0.25rem 1rem;
           vertical-align: middle;
           word-break: keep-all;
         }

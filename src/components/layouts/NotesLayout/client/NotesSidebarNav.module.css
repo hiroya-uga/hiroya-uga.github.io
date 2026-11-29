@@ -340,39 +340,27 @@
 /** Wide Screen: 本体と揃ったトンマナ */
 @media screen and (90rem <= width) {
   .root {
+    padding: 8px 0 0;
     font-size: 0.875rem;
 
     .top {
-      margin: 1rem 0;
-
-      a {
-        display: block;
-        padding: 1rem 0;
-        font-size: 0.875rem;
-        text-align: center;
-        background: var(--background-color-panel-primary);
-        border: 1px solid var(--x-border);
-        border-radius: 4px;
-        transition:
-          0.3s color ease-out,
-          0.3s background-color ease-out;
-
-        @media (hover: hover) {
-          &:hover {
-            background-color: var(--background-color-panel-primary-hover);
-          }
-        }
-      }
+      display: none;
     }
 
     .heading {
       margin-top: 1.5lh;
+      font-weight: bold;
 
       a {
         display: block;
+        width: fit-content;
         color: inherit;
         text-decoration: none;
       }
+    }
+
+    .menu {
+      padding: 0 0 0 2px;
     }
 
     .list {
@@ -403,6 +391,7 @@
 
       a {
         display: block;
+        width: fit-content;
         margin: 0.5em 0;
         text-decoration: none;
 
