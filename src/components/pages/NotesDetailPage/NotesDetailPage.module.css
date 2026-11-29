@@ -1337,7 +1337,10 @@
 
   .body {
     grid-row: 3 / 4;
-    padding: 0 0 0 32px; /* padding + 32px + 56px (gap) */
+
+    &:has(:where(h2, h3, h4, h5, h6)) {
+      padding: 0 0 0 32px; /* padding + 32px + 56px (gap) */
+    }
   }
 
   .content {
