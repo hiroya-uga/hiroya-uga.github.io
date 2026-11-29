@@ -556,6 +556,10 @@
   .content {
     grid-row: 2 / 3;
     padding: 0 64px 0 48px;
+
+    &:has([id="toc"]) {
+      padding-right: 12px;
+    }
   }
 
   .navigation.ofNarrow {

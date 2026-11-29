@@ -1257,7 +1257,7 @@
 
     display: grid;
     grid-template-rows: auto auto 1fr auto;
-    grid-template-columns: 1fr 20%;
+    grid-template-columns: 1fr 20vw;
     column-gap: 56px; /* 32 * 1.75 */
   }
 
