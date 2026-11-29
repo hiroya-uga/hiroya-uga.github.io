@@ -858,7 +858,7 @@
 /** Tablet: 左ナビのサイドバーありレイアウト */
 @media screen and (40rem <= width < 90rem) {
   .root {
-    --x-heading-margin: calc(0.875 * 3lh) calc(var(--x-padding-inline) * -0.5) calc(0.875 * 0.5rlh);
+    --x-heading-margin: calc(0.875 * 3lh) 0 calc(0.875 * 0.5rlh) calc(var(--x-padding-inline) * -0.5);
     display: grid;
     grid-template-rows: auto auto auto 1fr;
   }
@@ -869,7 +869,6 @@
 
     .text {
       display: block;
-      padding: 0 var(--x-padding-inline);
       font-size: 1.875rem;
       font-weight: bold;
       border-bottom: 2px solid var(--x-border);
@@ -1232,7 +1231,7 @@
   .toc {
     grid-row: 1 / -1;
     grid-column: 2 / 3;
-    padding: 0 16px 0 0;
+    padding: 0;
     /* h1の 4 /1 の行の高さ */
     margin: calc(30 / 16 * (1.875 - 1) / 2 / 2 * 1rem) 0 16px;
 

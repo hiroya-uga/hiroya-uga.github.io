@@ -440,7 +440,7 @@
 /** PC: 目次が右ナビ */
 @media screen and (64rem <= width < 90rem) {
   .root {
-    --x-padding-inline: 20px;
+    --x-padding-inline: 24px;
 
     grid-template-columns: min(18.125rem, 25vw) 1fr;
   }
