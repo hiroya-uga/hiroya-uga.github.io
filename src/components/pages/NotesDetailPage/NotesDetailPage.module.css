@@ -1427,6 +1427,13 @@
       }
     }
 
+    > div:not([class]) {
+      > *:not([class~="heading-wrapper"]):first-child,
+      > :first-child ~ *:not([class~="heading-wrapper"] ~ *):not([class~="heading-wrapper"]) {
+        margin-left: -32px;
+      }
+    }
+
     :where(h2, h3, h4, h5, h6) {
       font-size: inherit;
     }
