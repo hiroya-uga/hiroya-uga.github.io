@@ -1423,7 +1423,7 @@
       }
 
       + :is(p, ul, ol) {
-        margin-top: 1lh;
+        margin-top: 0.625lh;
       }
     }
 
