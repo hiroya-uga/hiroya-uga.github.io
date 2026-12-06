@@ -1,9 +1,11 @@
 'use client';
 
 import { Picture } from '@/components/ui/features/Picture';
+import { LoadingIcon } from '@/components/ui/media/LoadingIcon';
 import { SvgIcon } from '@/components/ui/media/SvgIcon';
 import { usePortal } from '@/hooks/use-portal';
-import { useEffect, useId, useRef } from 'react';
+import clsx from 'clsx';
+import { useEffect, useId, useRef, useState } from 'react';
 import { IMAGE_MODAL_VIEW_TRANSITION_NAME } from './utils';
 
 export type ImageData = {
@@ -48,8 +50,11 @@ export const ImageViewModal = ({ images, currentIndex, handleClose, handleNaviga
     return () => globalThis.window.removeEventListener('keydown', handleKeyDown);
   }, [currentIndex, total, handleNavigate]);
 
+  const [loadedSrcset, setLoadedSrcset] = useState<ReadonlySet<string>>(() => new Set());
+  const isLoading = !loadedSrcset.has(photo.src);
+
   return renderDialog(
-    <dialog // NOSONAR
+    <dialog
       ref={dialogRef}
       aria-label="画像ビューア"
       aria-modal="true"
@@ -71,7 +76,7 @@ export const ImageViewModal = ({ images, currentIndex, handleClose, handleNaviga
         </p>
         <p>
           <button
-            // closeby=any の代替目的で dialog 要素全域に onClick で閉じるようになっている。
+            // closedby=any の代替目的で dialog 要素全域に onClick で閉じるようになっている。
             // この閉じるボタンは dialog 要素へのバブリングで動作するため onClick は不要。
             type="button"
             className="transition-bg bg-panel-primary hover:bg-panel-primary-hover size-40PX grid place-items-center rounded-full"
@@ -100,17 +105,24 @@ export const ImageViewModal = ({ images, currentIndex, handleClose, handleNaviga
           </button>
         </p>
 
-        <p>
+        <p className="relative">
+          <span className="absolute inset-0 z-0 grid place-items-center" aria-hidden={isLoading ? undefined : 'true'}>
+            <LoadingIcon />
+          </span>
           <Picture
             src={photo.src}
             alt={photo.caption}
             width={photo.width}
             height={photo.height}
             priority
-            className="h-auto max-h-[calc(100dvh-12rem)] min-h-0 max-w-full object-contain"
+            className={clsx([
+              'relative mx-auto h-auto max-h-[calc(100dvh-12rem)] min-h-0 max-w-full object-contain',
+              isLoading && 'opacity-0',
+            ])}
             style={{ viewTransitionName: IMAGE_MODAL_VIEW_TRANSITION_NAME }}
-            aria-describedby={['index', 'spec', 'data'].map((key) => `${id}-${key}`).join(' ')}
+            aria-describedby={['index', 'description', 'date'].map((key) => `${id}-${key}`).join(' ')}
             onClick={(e: React.MouseEvent<HTMLImageElement>) => e.stopPropagation()}
+            onLoad={() => setLoadedSrcset((prev) => (prev.has(photo.src) ? prev : new Set(prev).add(photo.src)))}
           />
         </p>
         <p>
