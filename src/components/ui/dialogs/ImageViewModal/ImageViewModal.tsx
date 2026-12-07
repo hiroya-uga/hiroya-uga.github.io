@@ -60,7 +60,7 @@ export const ImageViewModal = ({ images, currentIndex, handleClose, handleNaviga
       aria-label="画像ビューア"
       aria-modal="true"
       closedby="closerequest"
-      className="w640:grid-rows-[min-content_1fr_min-content] fixed inset-0 m-0 grid h-dvh max-h-none w-dvw max-w-none grid-rows-[auto_1fr_auto] p-0 backdrop:opacity-0 dark:bg-black dark:text-white"
+      className="w640:grid-rows-[min-content_1fr_min-content] gap-y-12PX fixed inset-0 m-0 grid h-dvh max-h-none w-dvw max-w-none grid-rows-[auto_1fr_auto] p-0 backdrop:opacity-0 dark:bg-black dark:text-white"
       onClick={(e) => {
         // dialog要素が全画面を覆い尽くすのでユーザは backdrop に触れないため onClick イベントハンドラを用意する。
         e.preventDefault();
@@ -71,7 +71,7 @@ export const ImageViewModal = ({ images, currentIndex, handleClose, handleNaviga
         handleClose();
       }}
     >
-      <div className="px-8PX pt-12PX pb-32PX grid grid-cols-[1fr_auto] items-center">
+      <div className="px-8PX pt-12PX grid grid-cols-[1fr_auto] items-center">
         <p
           aria-hidden="true"
           className="w640:px-8PX text-sm text-[#585858] dark:text-[#b3b3b3]"
@@ -95,7 +95,7 @@ export const ImageViewModal = ({ images, currentIndex, handleClose, handleNaviga
         </p>
       </div>
 
-      <div className="gap-x-8PX px-8PX pb-16PX w640:grid-cols-[auto_1fr_auto] gap-8PX w640:grid-rows-1 grid min-h-0 grid-cols-2 grid-rows-[1fr_48PX] items-center">
+      <div className="gap-x-8PX px-8PX w640:grid-cols-[auto_1fr_auto] gap-8PX w640:grid-rows-1 grid min-h-0 grid-cols-2 grid-rows-[1fr_48PX] items-center">
         <p>
           <button
             type="button"
@@ -155,7 +155,7 @@ export const ImageViewModal = ({ images, currentIndex, handleClose, handleNaviga
       </div>
 
       <div
-        className="px-8PX w640:min-h-64PX pb-8PX w640:items-start w640:text-sm grid items-end text-center text-xs"
+        className="px-8PX w640:min-h-64PX pb-8PX w640:items-start w640:text-sm grid items-end text-center text-xs text-black dark:text-white"
         aria-live="polite"
         aria-atomic="true"
         id={id}
@@ -164,7 +164,7 @@ export const ImageViewModal = ({ images, currentIndex, handleClose, handleNaviga
           <p className="sr-only" id={`${id}-summary`}>
             {`${total}枚中${currentIndex + 1}枚目 ${photo.date} ${photo.caption}`}
           </p>
-          <p className="w640:block grid min-h-[2lh] items-end font-thin" id={`${id}-description`}>
+          <p className="w640:block grid min-h-[2lh] items-end" id={`${id}-description`}>
             {photo.description}
           </p>
         </div>
