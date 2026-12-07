@@ -10,6 +10,7 @@ import { IMAGE_MODAL_VIEW_TRANSITION_NAME } from './utils';
 
 export type ImageData = {
   src: string;
+  alt: string;
   caption: string;
   description: string;
   date: string;
@@ -59,7 +60,7 @@ export const ImageViewModal = ({ images, currentIndex, handleClose, handleNaviga
       aria-label="画像ビューア"
       aria-modal="true"
       closedby="closerequest"
-      className="fixed inset-0 m-0 grid h-dvh max-h-none w-dvw max-w-none grid-rows-[auto_1fr_auto] bg-black/85 p-0 text-white backdrop:opacity-0"
+      className="w640:grid-rows-[min-content_1fr_min-content] fixed inset-0 m-0 grid h-dvh max-h-none w-dvw max-w-none grid-rows-[auto_1fr_auto] p-0 backdrop:opacity-0 dark:bg-black dark:text-white"
       onClick={(e) => {
         // dialog要素が全画面を覆い尽くすのでユーザは backdrop に触れないため onClick イベントハンドラを用意する。
         e.preventDefault();
@@ -70,9 +71,14 @@ export const ImageViewModal = ({ images, currentIndex, handleClose, handleNaviga
         handleClose();
       }}
     >
-      <div className="px-8PX py-12PX grid grid-cols-[1fr_auto] items-center">
-        <p aria-hidden="true" className="font-mono text-sm text-white/70" onClick={(e) => e.stopPropagation()}>
-          {currentIndex + 1} / {total}
+      <div className="px-8PX pt-12PX pb-32PX grid grid-cols-[1fr_auto] items-center">
+        <p
+          aria-hidden="true"
+          className="w640:px-8PX text-sm text-[#585858] dark:text-[#b3b3b3]"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <span className="font-mono">{`[${String(currentIndex + 1).padStart(2, '0')}/${total}] `}</span>
+          <span className="w640:inline-block block tabular-nums">{` ${photo.date} ${photo.caption}`}</span>
         </p>
         <p>
           <button
@@ -89,7 +95,7 @@ export const ImageViewModal = ({ images, currentIndex, handleClose, handleNaviga
         </p>
       </div>
 
-      <div className="gap-x-8PX px-8PX grid min-h-0 grid-cols-[auto_1fr_auto] items-center">
+      <div className="gap-x-8PX px-8PX pb-16PX w640:grid-cols-[auto_1fr_auto] gap-8PX w640:grid-rows-1 grid min-h-0 grid-cols-2 grid-rows-[1fr_48PX] items-center">
         <p>
           <button
             type="button"
@@ -97,34 +103,35 @@ export const ImageViewModal = ({ images, currentIndex, handleClose, handleNaviga
               e.stopPropagation();
               handleNavigate((currentIndex - 1 + total) % total);
             }}
-            className="transition-bg bg-panel-primary hover:bg-panel-primary-hover size-48PX grid select-none place-items-center rounded-full"
+            className="transition-bg bg-panel-primary hover:bg-panel-primary-hover size-48PX ml-auto grid select-none place-items-center rounded-full"
           >
             <span className="size-20PX relative block">
-              <SvgIcon name="arrow2-left" alt="前の画像" />
+              <SvgIcon name="arrow2-right" alt="前の画像" className="size-20PX rotate-z-180" />
             </span>
           </button>
         </p>
 
-        <p className="relative">
+        <p className="w640:col-start-2 w640:col-end-3 relative col-span-2 row-start-1">
           <span className="absolute inset-0 z-0 grid place-items-center" aria-hidden={isLoading ? undefined : 'true'}>
             <LoadingIcon />
           </span>
           <Picture
             src={photo.src}
-            alt={photo.caption}
+            alt={photo.alt}
             width={photo.width}
             height={photo.height}
             priority
             className={clsx([
-              'relative mx-auto h-auto max-h-[calc(100dvh-12rem)] min-h-0 max-w-full object-contain',
+              'relative mx-auto h-auto max-h-[calc(100dvh-12rem)] min-h-0 max-w-full object-contain transition-opacity',
               isLoading && 'opacity-0',
             ])}
             style={{ viewTransitionName: IMAGE_MODAL_VIEW_TRANSITION_NAME }}
-            aria-describedby={['index', 'description', 'date'].map((key) => `${id}-${key}`).join(' ')}
+            aria-describedby={['summary', 'description'].map((key) => `${id}-${key}`).join(' ')}
             onClick={(e: React.MouseEvent<HTMLImageElement>) => e.stopPropagation()}
             onLoad={() => setLoadedSrcset((prev) => (prev.has(photo.src) ? prev : new Set(prev).add(photo.src)))}
           />
         </p>
+
         <p>
           <button
             type="button"
@@ -142,21 +149,17 @@ export const ImageViewModal = ({ images, currentIndex, handleClose, handleNaviga
       </div>
 
       <div
-        className="p-8PX pb-16PX min-h-140px w640:min-h-0 grid items-end text-center text-sm"
+        className="px-8PX w640:min-h-64PX pb-8PX w640:items-start w640:text-sm grid items-end text-center text-xs"
         aria-live="polite"
         aria-atomic="true"
         id={id}
       >
-        <div // NOSONAR
-          onClick={(e: React.MouseEvent<HTMLDivElement>) => e.stopPropagation()}
-        >
-          <p className="sr-only" id={`${id}-index`}>{`${total}枚中${currentIndex + 1}枚目`}</p>
-          <p className="font-bold">{photo.caption}</p>
-          <p className="mt-0.5 text-[#b3b3b3]" id={`${id}-description`}>
-            {photo.description}
+        <div onClick={(e: React.MouseEvent<HTMLDivElement>) => e.stopPropagation()}>
+          <p className="sr-only" id={`${id}-summary`}>
+            {`${total}枚中${currentIndex + 1}枚目 ${photo.date} ${photo.caption}`}
           </p>
-          <p className="mt-1 font-mono text-xs text-[#989898]" id={`${id}-date`}>
-            {photo.date}
+          <p className="w640:block grid min-h-[2lh] items-end font-thin" id={`${id}-description`}>
+            {photo.description}
           </p>
         </div>
       </div>

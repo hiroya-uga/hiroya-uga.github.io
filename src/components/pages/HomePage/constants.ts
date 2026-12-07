@@ -8,6 +8,7 @@ export type PhotoData = ImageData & {
 export const photoDataList: PhotoData[] = [
   {
     src: '/images/main-window.webp',
+    alt: '雨粒のついた窓ガラス越しにピントが合い、夜の街の光が玉ボケになっている。',
     caption: '窓（新宿・東京）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
     flickr: 'https://flic.kr/p/2sce1iJ',
@@ -17,6 +18,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-taxi.webp',
+    alt: '夜の西新宿の高層ビル街で、信号待ちをしている白いタクシーが煽り気味で写っている。',
     caption: 'タクシー（新宿・東京）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
     instagram: 'CVvJ88jh1kY',
@@ -27,6 +29,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-motor-bike-at-koenji.webp',
+    alt: '夕暮れの道路脇に、赤色灯を灯した白バイが停まっている。',
     caption: '白バイ（高円寺・東京）',
     description: 'Tamron SP 24-70mm F/2.8 Di VC USD G2 (Model A032) + FTZ + Nikon Z 6',
     instagram: 'B-60e3QnIK6',
@@ -37,6 +40,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-enoshima.webp',
+    alt: '遠くの山並みの上に朝日が昇り、海に小舟が浮かんでいる。手前には砂浜が広がる。',
     caption: '日の出（江ノ島・神奈川）',
     description: 'Tamron SP 24-70mm F/2.8 Di VC USD G2 (Model A032) + FTZ + Nikon Z 6',
     instagram: 'B7SXrIfnXLT',
@@ -47,6 +51,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-shinjuku-public-phones.webp',
+    alt: '夜、緑色の公衆電話ボックスが3台並んでいる。',
     caption: '公衆電話ボックス（新宿・東京）',
     description: 'AF-S Nikkor 50mm f/1.8G + FTZ + Nikon Z 6',
     instagram: 'B9lQyJcH_lY',
@@ -57,6 +62,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-c97-02.webp',
+    alt: '夕焼けの中で停泊する客船。背後に高層ビルと観覧車、空には大きな雲が広がる。',
     caption: '有明客船ターミナル（有明・東京）',
     description: 'Tamron 17-35mm F/2.8-4 Di OSD (Model A037) + FTZ + Nikon Z 6',
     instagram: 'B61oavkHFyK',
@@ -67,6 +73,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-shimokitazawa-bike.webp',
+    alt: 'ツタに覆われた壁と白いドアの前に、黄色い折りたたみ自転車が停めてある。',
     caption: '自転車（下北沢・東京）',
     description: 'AF-S Nikkor 50mm f/1.8G + Nikon D7200',
     instagram: 'B4IBXInHRxr',
@@ -77,6 +84,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-ryugu.webp',
+    alt: '洞窟のアーチの向こうに青い海が見え、波が打ち寄せている。',
     caption: '龍宮窟（下田・静岡）',
     description: 'AF-S Nikkor 50mm f/1.8G + Nikon D7200',
     // instagram: 'B3SIj22nfKi',
@@ -87,6 +95,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-shinjuku-big-under.webp',
+    alt: '夜の新宿。ネオンの看板が並ぶ通りと鉄道の高架、行き交う車の光。',
     caption: '新宿大ガード（新宿・東京）',
     description: 'Tamron SP 24-70mm F/2.8 Di VC USD G2 (Model A032) + Nikon D7200',
     instagram: 'B3SIj22nfKi',
@@ -97,6 +106,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-tokyo-tower.webp',
+    alt: '夜、オレンジ色にライトアップされた東京タワーの鉄骨を真下から見上げている。',
     caption: '東京タワー（芝公園・東京）',
     description: 'Tamron SP 24-70mm F/2.8 Di VC USD G2 (Model A032) + Nikon D7200',
     flickr: 'https://flic.kr/p/2s52LVv',
@@ -106,6 +116,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-motohakoneko.webp',
+    alt: '日没後の青い空の下の芦ノ湖。山に低い雲がかかり、湖に長い桟橋がのびている。',
     caption: '元箱根港（箱根・神奈川）',
     description: 'Tamron AF 18-200mm F/3.5-6.3 XR Di II LD Aspherical [IF] MACRO (Model A14) + Nikon D7200',
     instagram: 'B3PlCjMHCFl',
@@ -116,6 +127,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-c96.webp',
+    alt: '積乱雲が浮かぶ青空に、小さく飛行機が飛んでいる。',
     caption: '東京ビッグサイト（有明・東京）',
     description: 'AF-S Nikkor 50mm f/1.8G + Nikon D7200',
     flickr: 'https://flic.kr/p/2s2VToA',
@@ -125,6 +137,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-umayabashi.webp',
+    alt: '夜の厩橋のアーチと、電車が残した光の軌跡。奥にライトアップされた東京スカイツリーが見える。',
     caption: '厩橋（浅草橋・東京）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
     instagram: 'CE5_tEUnEB4',
@@ -135,6 +148,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-hyotan-onsen.webp',
+    alt: 'モノクロ写真。温泉の配管から湯けむりが立ちのぼり、奥に和風建築と山が見える。',
     caption: 'ひょうたん温泉（別府・大分）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
     instagram: 'DVLf204D0J0',
@@ -144,6 +158,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-kiryucoco.webp',
+    alt: 'オレンジ色の髪と竜の角を持つキャラクター桐生ココのぬいぐるみが、紅葉とオレンジ色のバラに囲まれている。',
     caption: '東京ドームシティ（後楽園・東京）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
     instagram: 'DVGzOthD2Py',
@@ -153,6 +168,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-tsutsujigaoka.webp',
+    alt: '夕日に照らされて金色に光る、何本もの線路と架線。',
     caption: 'つつじヶ丘駅（調布・東京）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
     instagram: 'DVEL5h3j25D',
@@ -163,6 +179,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-keishoan.webp',
+    alt: '青もみじの奥にお堂があり、石段が続いている。お堂の中で白い服の人が弓を引いている。',
     caption: '円覚寺 桂昌庵（鎌倉・神奈川）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
     instagram: 'Cm9kBgZPF25',
@@ -173,6 +190,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-kamiisonotorii.webp',
+    alt: '海の岩の上に立つ鳥居。長時間露光で波が白くなめらかに写り、空は青い。',
     caption: '神磯の鳥居（大洗・茨城）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
     instagram: 'CXIGmx_Bob3',
@@ -183,6 +201,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-yamanakako.webp',
+    alt: '黄色いひまわりにミツバチがとまろうとしている様子。背景は緑にぼけている。',
     caption: '花の都公園（山中湖・山梨）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
     instagram: 'CE9XGAEHfS9',
@@ -193,6 +212,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-minokakeiwa.webp',
+    alt: '黒い影になった海の岩の上に、星空が広がっている。',
     caption: '蓑掛岩（南伊豆・静岡）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
     instagram: 'CE6INpCn9LC',
@@ -203,6 +223,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-shinjuku-south-gate.webp',
+    alt: 'モノクロ写真。夜のNEWoMANとJR新宿駅の看板の前を、自転車に乗った人がぶれて横切る。',
     caption: 'ニュウマン新宿（新宿・東京）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
     instagram: 'CE6Deb7nUx7',
@@ -213,6 +234,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-akihabara.webp',
+    alt: '夜、ステッカーがたくさん貼られた電柱。背後にビルのエスカレーターの明かりがぼやけて見える。',
     caption: 'JR秋葉原駅 電気街口（秋葉原・東京）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
     instagram: 'CCzs-IZnC7m',
@@ -223,6 +245,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-ushinshiro.webp',
+    alt: '茶畑の中で、日の光を浴びて満開に咲く大きな桜の木。背景の森は暗く沈んでいる。',
     caption: '牛代 みずめ桜（島田・静岡）',
     description: 'Tamron SP 24-70mm F/2.8 Di VC USD G2 (Model A032) + FTZ + Nikon Z 6',
     instagram: 'B-616CxH8FE',
@@ -233,6 +256,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-sumida-aquarium.webp',
+    alt: '砂地から、斑点模様のチンアナゴが何匹も顔を出している。',
     caption: 'すみだ水族館（押上・東京）',
     description: 'Tamron 17-35mm F/2.8-4 Di OSD (Model A037) + FTZ + Nikon Z 6',
     instagram: 'B65DejRnF0i',
@@ -242,6 +266,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/main-c97.webp',
+    alt: '青空の下、東京ビッグサイトの前で大勢の人がこぶしを突き上げている。手前の腕には「4th day」のリストバンド。',
     caption: '東京ビッグサイト（有明・東京）',
     description: 'iPhone XS Max',
     instagram: 'B6u8koWnH_-',
@@ -251,6 +276,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-venus-fort.webp',
+    alt: '青空を背に、赤と白の骨組みにカラフルなゴンドラが並ぶ大観覧車を見上げている。',
     caption: 'ヴィーナスフォート（お台場・東京）',
     description: 'Tamron 17-35mm F/2.8-4 Di OSD (Model A037) + FTZ + Nikon Z 6',
     instagram: 'B6qVD7Invry',
@@ -260,6 +286,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-nact.webp',
+    alt: '銀色の大きな傘立てラックに、番号が書かれた黄色い札が何列も並んでいる。',
     caption: '国立新美術館（六本木・東京）',
     description: 'Tamron SP 24-70mm F/2.8 Di VC USD G2 (Model A032) + FTZ + Nikon Z 6',
     instagram: 'B6LKGmvHqff',
@@ -269,6 +296,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-link-square.webp',
+    alt: '黄色い縁取りのエスカレーターとガラスの手すりを、上から見下ろしている。',
     caption: 'リンクスクエア新宿（代々木・東京）',
     description: 'Tamron SP 24-70mm F/2.8 Di VC USD G2 (Model A032) + FTZ + Nikon Z 6',
     instagram: 'B4d9_CPn9M7',
@@ -278,6 +306,7 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-fujimibashi.webp',
+    alt: '日没後の青い空の下、ライトアップされたレインボーブリッジと街の明かりが映っている水面が、長秒露光で薄く滑らかになっている。',
     caption: '富士見橋（豊洲・東京）',
     description: 'Tamron SP 24-70mm F/2.8 Di VC USD G2 (Model A032) + Nikon D7200',
     instagram: 'B3n_xUcn86N',

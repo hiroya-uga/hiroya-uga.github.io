@@ -127,7 +127,7 @@ export const TopImageGallery = ({ galleryId, galleryToggleButtonRef, galleryStat
               const imageId = `${galleryId}-photo-${index}`;
 
               return (
-                <li // NOSONAR
+                <li
                   key={imageId}
                   tabIndex={-1}
                   onClick={(e) => {
@@ -143,7 +143,7 @@ export const TopImageGallery = ({ galleryId, galleryToggleButtonRef, galleryStat
                 >
                   <Picture
                     src={photoData.src}
-                    alt={photoData.caption}
+                    alt={photoData.alt}
                     width={photoData.width}
                     height={photoData.height}
                     priority={false}
