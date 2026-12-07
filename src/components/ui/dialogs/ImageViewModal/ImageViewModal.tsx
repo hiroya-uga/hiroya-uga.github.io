@@ -112,7 +112,13 @@ export const ImageViewModal = ({ images, currentIndex, handleClose, handleNaviga
         </p>
 
         <p className="w640:col-start-2 w640:col-end-3 relative col-span-2 row-start-1">
-          <span className="absolute inset-0 z-0 grid place-items-center" aria-hidden={isLoading ? undefined : 'true'}>
+          <span
+            className={clsx([
+              'absolute inset-0 z-0 grid place-items-center transition-opacity',
+              isLoading === false && 'opacity-0',
+            ])}
+            aria-hidden={isLoading ? undefined : 'true'}
+          >
             <LoadingIcon />
           </span>
           <Picture
