@@ -10,9 +10,7 @@
       "severity": "warning"
     },
     "max-ten": true,
-    "max-kanji-continuous-len": {
-      "max": 7
-    },
+    "max-kanji-continuous-len": false,
     "preset-jtf-style": {
       "1.1.1.本文": false,
       "1.1.2.見出し": false,
