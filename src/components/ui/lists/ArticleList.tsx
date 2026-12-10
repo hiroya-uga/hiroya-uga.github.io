@@ -6,11 +6,11 @@ import { ArticleFrontMatter } from '@/utils/ssg-articles';
 import Link from 'next/link';
 
 type Props = {
-  type?: 'simple' | 'thumbnail' | 'og-thumbnail';
+  type?: 'simple' | 'thumbnail';
   list: ArticleFrontMatter[];
 };
 
-export const ArticleList = ({ type = 'simple', list }: Readonly<Props>) => {
+export const ArticleList = ({ type = 'thumbnail', list }: Readonly<Props>) => {
   if (type === 'simple') {
     return (
       <ul className="w640:grid w640:gap-4 w640:grid-cols-[auto_1fr] w640:space-y-0 space-y-6">
@@ -43,7 +43,7 @@ export const ArticleList = ({ type = 'simple', list }: Readonly<Props>) => {
       {list.map((article) => {
         return (
           <li key={article.pathname} className="@container grid">
-            <ArticleCard article={article} type={type} />
+            <ArticleCard article={article} />
           </li>
         );
       })}

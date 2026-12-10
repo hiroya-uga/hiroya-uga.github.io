@@ -33,7 +33,7 @@ export default async function Page() {
       </PageTitle>
       <div className="space-y-8">
         <ArticleCategoryLinkList />
-        <ArticleList type="og-thumbnail" list={blogs} />
+        <ArticleList list={blogs} />
       </div>
     </>
   );
