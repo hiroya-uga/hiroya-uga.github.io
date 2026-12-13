@@ -21,6 +21,7 @@
 # production
 /build
 /public/generated-ogp
+/public/generated-json
 
 # misc
 .DS_Store
@@ -42,6 +43,7 @@ yarn-error.log*
 next-env.d.ts
 
 # articles/ から yarn prebuild / predev 時に配置される画像
+public/articles/**/*.svg
 public/articles/**/*.jpg
 public/articles/**/*.jpeg
 public/articles/**/*.png

@@ -1,17 +1,29 @@
+import { LoadingIcon } from '@/components/ui/media/LoadingIcon';
 import { SvgIcon } from '@/components/ui/media/SvgIcon';
 import clsx from 'clsx';
 import { ButtonHTMLAttributes, forwardRef, Ref } from 'react';
 
 type Props = {
   children?: React.ReactNode;
+  isLoading?: boolean;
   beforeIcon?: Parameters<typeof SvgIcon>[0]['name'];
   afterIcon?: Parameters<typeof SvgIcon>[0]['name'];
 } & Pick<ButtonHTMLAttributes<HTMLButtonElement>, 'type' | 'onClick' | 'disabled' | 'onTouchStart'>;
 
 const RunButtonComponent = (
-  { type = 'button', children, beforeIcon, afterIcon, disabled, ...props }: Readonly<Props>,
+  { type = 'button', children, isLoading, beforeIcon, afterIcon, disabled, ...props }: Readonly<Props>,
   ref: Ref<HTMLButtonElement>,
 ) => {
+  if (isLoading) {
+    return (
+      <button {...props} type={type} ref={ref} aria-disabled="true" className="btn-run max-w-260px block">
+        <span className="w-30PX my-7px mx-auto block">
+          <LoadingIcon />
+        </span>
+      </button>
+    );
+  }
+
   return (
     <button
       {...props}

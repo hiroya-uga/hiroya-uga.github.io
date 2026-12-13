@@ -8,7 +8,7 @@ export const LoadingIcon = ({ alt = '読み込み中' }: Readonly<Props>) => {
     <span
       role={alt ? 'img' : 'presentation'}
       aria-label={alt || undefined}
-      className="size-36PX relative block origin-center cursor-progress"
+      className="w-36PX relative block aspect-square h-auto max-w-full origin-center cursor-progress"
     >
       <span className="absolute inset-0 size-full animate-spin rounded-full border-2 border-gray-300 border-t-gray-800"></span>
     </span>

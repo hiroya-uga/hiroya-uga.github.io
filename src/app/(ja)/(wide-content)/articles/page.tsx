@@ -1,13 +1,9 @@
+import { ArticlesPage } from '@/components/pages/ArticlesPage';
 import { JsonLd } from '@/components/structures/JsonLd';
-import { PageTitle } from '@/components/structures/PageTitle';
-import { ArticleCategoryLinkList } from '@/components/ui/features/ArticleCategoryLinkList/ArticleCategoryLinkList';
-import { ArticleList } from '@/components/ui/lists/ArticleList';
 import { DEFAULT_JSON_LD, SITE_NAME, URL_ORIGIN } from '@/constants/meta';
 import { generateOgpImage } from '@/libs/generate-ogp';
 import { getMetadata } from '@/utils/get-metadata';
-import { getAllArticles } from '@/utils/ssg-articles';
 import { Metadata } from 'next';
-import Link from 'next/link';
 
 const metadata = getMetadata('/articles');
 const { pageTitle, description } = metadata;
@@ -20,21 +16,11 @@ const jsonLd = {
   url: `${URL_ORIGIN}/articles/`,
 };
 
-export default async function Page() {
-  const blogs = await getAllArticles();
-
+export default function Page() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <PageTitle title={pageTitle} description={description}>
-        <p className="mb-paragraph">
-          <Link href="/documents/media/">外部メディアリンク一覧はこちら</Link>をご覧ください。
-        </p>
-      </PageTitle>
-      <div className="space-y-8">
-        <ArticleCategoryLinkList />
-        <ArticleList list={blogs} />
-      </div>
+      <ArticlesPage pageTitle={pageTitle} description={description} />
     </>
   );
 }
