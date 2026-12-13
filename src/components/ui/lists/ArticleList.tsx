@@ -39,14 +39,16 @@ export const ArticleList = ({ type = 'thumbnail', list }: Readonly<Props>) => {
   }
 
   return (
-    <ul className="w500:grid-cols-2 w800:grid-cols-3 w1440:grid-cols-4 grid gap-x-4 gap-y-8">
-      {list.map((article) => {
-        return (
-          <li key={article.pathname} className="@container grid">
-            <ArticleCard article={article} />
-          </li>
-        );
-      })}
-    </ul>
+    <div className="@container">
+      <ul className="@w400:grid-cols-2 @w800:grid-cols-3 gap-x-24PX @w1280:grid-cols-4 grid gap-y-8">
+        {list.map((article) => {
+          return (
+            <li key={article.pathname} className="grid">
+              <ArticleCard article={article} />
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 };

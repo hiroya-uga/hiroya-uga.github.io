@@ -5,17 +5,21 @@ import { LoadingIcon } from '@/components/ui/media/LoadingIcon';
 import { resolveArticleImagePath, resolveCategoryName } from '@/utils/articles';
 import { formattedDateString } from '@/utils/formatter';
 import { ArticleFrontMatter } from '@/utils/ssg-articles';
+import clsx from 'clsx';
 import Link from 'next/link';
 import { useId } from 'react';
 
 type Props = {
+  type?: 'default' | 'compact';
   article: ArticleFrontMatter;
 };
 
-export const ArticleCard = ({ article }: Readonly<Props>) => {
+export const ArticleCard = ({ type = 'default', article }: Readonly<Props>) => {
   const prefix = useId();
   const titleId = `${prefix}-${article.pathname}-title`;
-  const infoId = `${prefix}-${article.pathname}-info`;
+  const categoryId = `${prefix}-${article.pathname}-category`;
+  const topicId = `${prefix}-${article.pathname}-topic`;
+  const timeId = `${prefix}-${article.pathname}-time`;
 
   const [, , category, year] = article.pathname.split('/');
   const thumbnailImagePath = article.ogImage
@@ -26,59 +30,69 @@ export const ArticleCard = ({ article }: Readonly<Props>) => {
       })
     : null;
 
+  const isCompact = type === 'compact';
+
   return (
-    <div className="grid gap-2">
-      <Link
-        href={article.pathname}
-        className="bg-secondary group grid grid-rows-[auto_1fr] rounded-md pb-2 no-underline [box-shadow:0_0_2px_1px_rgb(0_0_0/0.1)]"
-        aria-labelledby={`${titleId} ${infoId}`}
-      >
-        <div className="relative z-0 mb-2 overflow-hidden">
-          {thumbnailImagePath ? (
-            <>
-              <Picture
-                src={thumbnailImagePath}
-                alt=""
-                width={1200}
-                height={630}
-                className="block rounded-t-md transition-[opacity,scale] group-hover:scale-105"
-                priority
-              />
-              <span className="starting:opacity-0 delay-600 absolute inset-0 -z-10 m-auto grid place-items-center transition-opacity">
-                <LoadingIcon alt="" />
-              </span>
-            </>
-          ) : (
-            <span
-              className="aspect-120/63 bg-tertiary grid place-items-center rounded-t-md text-[40px]"
-              aria-hidden="true"
-            >
-              <span className="group-hover:scale-120 opacity-80 transition-[scale]">✍️</span>
+    <Link
+      href={article.pathname}
+      className="group grid grid-rows-[auto_1fr] no-underline"
+      aria-labelledby={titleId}
+      aria-describedby={isCompact ? `${categoryId} ${timeId}` : `${categoryId} ${topicId} ${timeId}`}
+    >
+      <div className={clsx(['relative z-0 overflow-clip rounded-md', isCompact ? 'aspect-3/1' : 'aspect-video'])}>
+        {thumbnailImagePath ? (
+          <>
+            <Picture
+              src={thumbnailImagePath}
+              alt=""
+              width={1200}
+              height={630}
+              className="block size-full object-cover transition-[opacity,scale] group-hover:scale-105"
+              priority
+            />
+            <span className="starting:opacity-0 delay-600 absolute inset-0 -z-10 m-auto grid place-items-center transition-opacity">
+              <LoadingIcon alt="" />
             </span>
-          )}
+          </>
+        ) : (
+          <div
+            className="bg-primary before:bg-primary relative z-0 size-full text-[40px] before:absolute before:inset-0 before:z-[-1] before:mix-blend-screen dark:before:mix-blend-color-dodge"
+            aria-hidden="true"
+          >
+            <span className="group-hover:scale-120 absolute inset-0 m-auto size-fit transition-[scale]">✍️</span>
+          </div>
+        )}
+
+        <div
+          className={clsx([
+            'text-secondary right-5PX top-5PX bg-primary absolute rounded-sm leading-none',
+            isCompact ? 'py-3PX px-4PX text-10px' : 'text-12px pt-1.25 p-1',
+          ])}
+          id={categoryId}
+        >
+          {resolveCategoryName(category)}
+        </div>
+      </div>
+
+      <div className={clsx(['px-1PX pt-3', isCompact && 'grid grid-rows-[1fr_auto]'])}>
+        <div className="pb-1 leading-snug group-hover:underline" id={titleId}>
+          {article.title.replaceAll('\n', '')}
         </div>
 
-        <div className="grid grid-rows-[1fr_auto_auto] items-start">
-          <div className="content-center px-3 group-hover:underline">
-            <div className="pb-1 leading-snug" id={titleId}>
-              {article.title.replaceAll('\n', '')}
-            </div>
-          </div>
-
-          <div className="text-secondary px-3 text-xs">
+        {isCompact ? null : (
+          <div className="text-secondary text-12px" id={topicId}>
             {article.topics?.map?.((tag: string) => `#${tag}`).join(' ')}
           </div>
+        )}
 
-          <div className="gap-8PX flex flex-wrap items-center justify-between pl-3 pr-2" id={infoId}>
-            <time dateTime={article.publishedAt} className="text-primary @w240:text-sm text-12px">
-              {formattedDateString(new Date(article.publishedAt))}
-            </time>
-            <div className="text-primary pt-1.25 inline-block content-center border border-solid p-1 text-center text-sm leading-none">
-              {resolveCategoryName(category)}
-            </div>
-          </div>
-        </div>
-      </Link>
-    </div>
+        <time
+          dateTime={article.publishedAt}
+          className={clsx(['text-primary pb-2PX block', isCompact ? 'text-10px' : 'text-12px'])}
+          id={timeId}
+        >
+          {formattedDateString(new Date(article.publishedAt))}
+        </time>
+      </div>
+    </Link>
   );
 };

@@ -1,12 +1,10 @@
 import { Button } from '@/components/ui/buttons/Button';
+import { ArticleCard } from '@/components/ui/cards/ArticleCard';
 import { ArticleCategoryLinkList } from '@/components/ui/features/ArticleCategoryLinkList';
-import { Picture } from '@/components/ui/features/Picture';
 import { SvgIcon } from '@/components/ui/media/SvgIcon';
 import { CATEGORIES_SECTION_HEADING_ID } from '@/constants/id';
-import { externalMediaLinkList } from '@/data/external-media-link-list';
-import { resolveArticleImagePath, resolveCategoryName } from '@/utils/articles';
 import { getMetadata } from '@/utils/get-metadata';
-import { type ArticleFrontMatter, getAllArticles } from '@/utils/ssg-articles';
+import { getAllArticles } from '@/utils/ssg-articles';
 import clsx from 'clsx';
 import Link from 'next/link';
 
@@ -17,73 +15,15 @@ const MAIN_PAGES = [
 ] as const;
 
 const ArticleListForTop = async () => {
-  const blogs = [
-    ...(await getAllArticles()),
-    ...externalMediaLinkList
-      .filter((item) => item.type === 'article')
-      .map(
-        (item): Pick<ArticleFrontMatter, 'title' | 'pathname' | 'publishedAt' | 'ogImage'> => ({
-          title: item.title,
-          pathname: item.href,
-          publishedAt: item.date,
-        }),
-      ),
-  ].sort((a, b) => {
-    const aDate = new Date(a.publishedAt);
-    const bDate = new Date(b.publishedAt);
-    if (aDate.getTime() < bDate.getTime()) {
-      return 1;
-    }
-    if (aDate.getTime() > bDate.getTime()) {
-      return -1;
-    }
-    return 0;
-  });
-
-  const intl = new Intl.DateTimeFormat('ja-JP', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  });
+  const articles = (await getAllArticles()).slice(0, 6);
 
   return (
     <>
-      {blogs.slice(0, 6).map((article) => {
-        const title = article.title.replaceAll('\n', '');
-        const [, , category, year] = article.pathname.split('/');
-        const thumbnail = article.pathname.startsWith('https://')
-          ? undefined
-          : ((article.ogImage && resolveArticleImagePath({ imagePath: article.ogImage, category, year })) ??
-            `/generated-ogp${article.pathname}.png`);
-
-        return (
-          <li className="not-dark:[box-shadow:0_0_2px_1px_rgb(0_0_0/0.1)] relative grid" key={article.pathname}>
-            <Link href={article.pathname} className="group flex flex-col rounded-sm no-underline">
-              <div className="bg-primary aspect-1200/630 not-dark:rounded-b-none overflow-hidden rounded-sm">
-                {thumbnail !== undefined && (
-                  <Picture src={thumbnail} alt="" width={600} height={315} className="block size-full object-cover" />
-                )}
-              </div>
-              <div className="px-1PX not-dark:bg-primary not-dark:px-8PX grow pt-1.5">
-                <span className="w400:tracking-wide group-hover:underline group-focus:underline">{title}</span>
-              </div>
-              <div className="not-dark:bg-primary not-dark:px-8PX not-dark:pb-8PX rounded-b-sm">
-                <div className="px-1PX w400:gap-x-6PX w400:flex w400:flex-wrap w400:justify-end ml-auto mt-0.5 w-fit">
-                  <time
-                    dateTime={article.publishedAt}
-                    className="text-primary leading-23px align-middle font-mono text-sm"
-                  >
-                    {intl.format(new Date(article.publishedAt))}
-                  </time>{' '}
-                  <span className="text-primary pb-5px p-4px text-12px ml-auto block w-fit content-center border border-solid text-center align-middle font-mono leading-none">
-                    {resolveCategoryName(article.pathname)}
-                  </span>
-                </div>
-              </div>
-            </Link>
-          </li>
-        );
-      })}
+      {articles.map((article) => (
+        <li key={article.pathname} className="grid">
+          <ArticleCard type="compact" article={article} />
+        </li>
+      ))}
     </>
   );
 };
@@ -154,8 +94,6 @@ export const CategoriesSection = () => {
           <div className="w640:mt-64px w640:pl-1 mt-12 pl-2">
             <h3 className={clsx(['mb-paragraph text-xl font-bold', 'w640:text-[2rem]'])}>Articles</h3>
 
-            <ArticleCategoryLinkList />
-
             <p className="mt-paragraph">最近更新された記事の一覧です。</p>
 
             <ul
@@ -163,17 +101,21 @@ export const CategoriesSection = () => {
                 // 1.875の875*0.75
                 'w640:mt-[calc(var(--spacing-paragraph)+0.65625em)]',
                 'w640:grid-cols-3 w640:text-base w640:gap-y-[calc(var(--spacing-paragraph)+0.65625em)] w640:gap-x-24PX',
-                'mt-paragraph gap-x-16PX gap-y-paragraph text-14px grid grid-cols-2',
+                'mt-paragraph gap-x-16PX gap-y-paragraph text-14px w500:grid-cols-2 grid',
               ])}
             >
               <ArticleListForTop />
             </ul>
 
-            <p className="w640:mt-72px w640:place-items-end mt-8 grid place-items-center">
+            <p className="mt-8 grid place-items-center">
               <Button href="/articles/" color="secondary">
                 記事一覧をもっと見る
               </Button>
             </p>
+
+            <div className="mt-16">
+              <ArticleCategoryLinkList />
+            </div>
           </div>
         </div>
       </div>
