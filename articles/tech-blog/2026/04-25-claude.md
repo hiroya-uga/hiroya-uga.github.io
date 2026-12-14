@@ -1,7 +1,7 @@
 ---
 title: "【Claude Code】\nAGENTS.mdを最適化して\nトークン使用量を80%削減した話"
 publishedAt: '2026-04-25T12:57:21+09:00'
-topics: [Claude, 生成AI, 雑記]
+topics: [Claude, AI, 雑記]
 proficiencyLevel: 'Beginner'
 ---
 

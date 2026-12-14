@@ -10,7 +10,7 @@ type Props = {
   list: ArticleFrontMatter[];
 };
 
-export const ArticleList = ({ type = 'thumbnail', list }: Readonly<Props>) => {
+export const ArticleListContent = ({ type = 'thumbnail', list }: Readonly<Props>) => {
   if (type === 'simple') {
     return (
       <ul className="w640:grid w640:gap-4 w640:grid-cols-[auto_1fr] w640:space-y-0 space-y-6">

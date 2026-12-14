@@ -4,14 +4,13 @@ import { useId } from 'react';
 
 interface Props {
   currentCategory?: string;
-  currentYear?: string;
 }
 
 export const ArticleCategoryLinkList = ({ currentCategory }: Props) => {
   const id = useId();
 
   return (
-    <div className="flex flex-wrap gap-y-2">
+    <div className="max-w-structure mx-auto flex flex-wrap gap-y-2">
       <p>
         <b id={id}>記事カテゴリ：</b>
       </p>

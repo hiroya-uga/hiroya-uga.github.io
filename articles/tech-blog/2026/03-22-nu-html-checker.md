@@ -2,7 +2,7 @@
 title: "Nu Html Checkerを\nローカルで使う方法 \n2分でできるセットアップ"
 publishedAt: '2026-03-22T01:44:15+09:00'
 updatedAt: '2026-04-04T07:28:16+09:00'
-topics: [HTML, Web標準, WHATWG, Tips]
+topics: [HTML, Web標準, Tips]
 proficiencyLevel: 'Beginner'
 ---
 

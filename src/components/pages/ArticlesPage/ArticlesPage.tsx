@@ -1,8 +1,8 @@
 import { PageTitle } from '@/components/structures/PageTitle';
-import { ArticleCategoryLinkList } from '@/components/ui/features/ArticleCategoryLinkList/ArticleCategoryLinkList';
+import { ArticleCategoryLinkList } from '@/components/ui/features/ArticleCategoryLinkList';
 import { getAllArticles } from '@/utils/ssg-articles';
 import Link from 'next/link';
-import { LoadMoreArticleList } from './client';
+import { ArticleListWithLoadMore } from './client';
 
 interface Props {
   pageTitle: string;
@@ -22,9 +22,11 @@ export const ArticlesPage = async ({ pageTitle, description }: Readonly<Props>) 
           <Link href="/documents/media/">外部メディアリンク一覧はこちら</Link>をご覧ください。
         </p>
       </PageTitle>
-      <div className="space-y-8">
-        <ArticleCategoryLinkList />
-        <LoadMoreArticleList
+
+      <ArticleCategoryLinkList />
+
+      <div className="mt-8">
+        <ArticleListWithLoadMore
           initialList={articles.slice(0, PAGE_SIZE)}
           years={years}
           totalCount={articles.length}

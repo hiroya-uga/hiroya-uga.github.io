@@ -2,7 +2,7 @@
 title: "わたくし、\nカラーグレーディングを\n覚えましたわ！"
 ogImage: './05-14-color-grading/thumb.jpg'
 publishedAt: '2026-05-14T12:22:22+09:00'
-topics: [RAW現像, 写真, 学習レポート]
+topics: [カメラ機材, 学習レポート]
 ---
 
 最近、古い写真を引っ張り出しながら毎日1枚ずつ[flickr](https://www.flickr.com/photos/hiroya-uga/)に写真を投稿していて、それに伴いRAW現像を勉強しているところです。

@@ -20,15 +20,6 @@ export const getSubCategoryName = (yearOrSubcategory: string) => {
   return yearOrSubcategory;
 };
 
-export const getSubCategoryListLabel = (category: ArticleCategory) => {
-  switch (category) {
-    case 'gunpla':
-      return 'シリーズ別';
-    default:
-      return '過去ログ';
-  }
-};
-
 export const ARTICLE_CATEGORY_LABEL_MAPPING = {
   'tech-blog': 'Tech Blog',
   blog: 'Blog',

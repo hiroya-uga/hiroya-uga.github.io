@@ -1,1 +1,1 @@
-export * from './LoadMoreArticleList';
+export * from './ArticleListWithLoadMore';

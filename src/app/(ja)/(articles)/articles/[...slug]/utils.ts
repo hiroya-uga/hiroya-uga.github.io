@@ -31,4 +31,12 @@ export const getArticlesPageMeta = {
       description: categoryDescription,
     };
   },
+  tagFilteredPage: (category: string, tag: string) => {
+    const title = `「${tag}」の${resolveCategoryName(category)}`;
+
+    return {
+      title: `${title}一覧 | 記事一覧 | ${SITE_NAME}`,
+      pageTitle: `${title}一覧`,
+    };
+  },
 };

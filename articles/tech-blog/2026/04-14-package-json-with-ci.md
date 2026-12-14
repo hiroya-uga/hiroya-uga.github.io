@@ -1,7 +1,7 @@
 ---
 title: "Pull Requestの初回だけ\npackage.jsonが原因で\nフォーマットチェックCIが失敗する問題"
 publishedAt: '2026-04-14T19:20:15+09:00'
-topics: [DevOps, Yarn, Node.js, Formatter, Prettier, Tips]
+topics: [DevOps, Yarn, Node.js, Prettier, Tips]
 proficiencyLevel: 'Intermediate'
 ---
 

@@ -1,7 +1,7 @@
 'use client';
 
+import { ArticleListContent } from '@/components/structures/ArticleListMain/ArticleListContent';
 import { RunButton } from '@/components/ui/buttons/RunButton';
-import { ArticleList } from '@/components/ui/lists/ArticleList';
 import { ArticleFrontMatter } from '@/utils/ssg-articles';
 import { useEffect, useRef, useState } from 'react';
 
@@ -13,7 +13,7 @@ interface Props {
   pageSize: number;
 }
 
-export const LoadMoreArticleList = ({ initialList, years, totalCount, pageSize }: Readonly<Props>) => {
+export const ArticleListWithLoadMore = ({ initialList, years, totalCount, pageSize }: Readonly<Props>) => {
   const [knownList, setKnownList] = useState(initialList);
   const [fetchedYearCount, setFetchedYearCount] = useState(0);
   const [visibleCount, setVisibleCount] = useState(initialList.length);
@@ -80,7 +80,7 @@ export const LoadMoreArticleList = ({ initialList, years, totalCount, pageSize }
   return (
     <div className="space-y-8">
       <div ref={listContainerRef}>
-        <ArticleList list={knownList.slice(0, visibleCount)} />
+        <ArticleListContent list={knownList.slice(0, visibleCount)} />
       </div>
 
       {hasMore && (

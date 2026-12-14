@@ -2,8 +2,8 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('@/components/ui/lists/ArticleList', () => ({
-  ArticleList: ({ list }: { list: { pathname: string; title: string }[] }) => (
+vi.mock('@/components/structures/ArticleListMain/ArticleListContent', () => ({
+  ArticleListContent: ({ list }: { list: { pathname: string; title: string }[] }) => (
     <ul>
       {list.map((article) => (
         <li key={article.pathname}>
@@ -14,7 +14,7 @@ vi.mock('@/components/ui/lists/ArticleList', () => ({
   ),
 }));
 
-import { LoadMoreArticleList } from '@/components/pages/ArticlesPage/client/LoadMoreArticleList';
+import { ArticleListWithLoadMore } from '@/components/pages/ArticlesPage/client/ArticleListWithLoadMore';
 import { ArticleFrontMatter } from '@/utils/ssg-articles';
 
 const createArticle = (year: string, index: number): ArticleFrontMatter => ({
@@ -34,9 +34,9 @@ const TOTAL_COUNT = 6;
 
 const fetchMock = vi.fn();
 
-const renderList = (props: Partial<Parameters<typeof LoadMoreArticleList>[0]> = {}) =>
+const renderList = (props: Partial<Parameters<typeof ArticleListWithLoadMore>[0]> = {}) =>
   render(
-    <LoadMoreArticleList
+    <ArticleListWithLoadMore
       initialList={JSON_BY_YEAR['2026'].slice(0, 2)}
       years={YEARS}
       totalCount={TOTAL_COUNT}
@@ -61,7 +61,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('LoadMoreArticleList', () => {
+describe('ArticleListWithLoadMore', () => {
   it('初期表示ではサーバーから渡された記事だけを表示し、JSON を取得しない', () => {
     renderList();
 

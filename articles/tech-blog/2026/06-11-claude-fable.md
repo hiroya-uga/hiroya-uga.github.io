@@ -1,7 +1,7 @@
 ---
 title: 'Claude Fable 5にちなんだ口調のカスタムがおもしろい'
 publishedAt: '2026-06-11T04:25:00+09:00'
-topics: [生成AI, 雑記]
+topics: [AI, 雑記]
 dependencies: 'Claude Code'
 proficiencyLevel: 'Beginner'
 ---

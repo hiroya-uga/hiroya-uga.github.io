@@ -2,7 +2,7 @@
 title: "PC Nikkor 28mm F3.5を\n買った話"
 ogImage: './12-03-pc-nikkor-28mm-f35/thumb.jpg'
 publishedAt: '2026-12-03T23:57:11+09:00'
-topics: [カメラ機材, 雑記]
+topics: [カメラ機材, レビュー記事]
 ---
 
 かねてから興味があった<ruby>Perspective Control<rp>（</rp><rt>パースペクティブコントロール</rt><rp>）</rp></ruby>レンズ、PC Nikkor 28mm F3.5をお迎えしました。発売はなんと、1981年2月。
