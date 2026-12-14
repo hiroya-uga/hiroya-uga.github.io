@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 
-import { ToolCard } from '@/components/ui/card/ToolCard';
+import { ToolCard } from '@/components/ui/cards/ToolCard';
 import { SvgIcon } from '@/components/ui/media/SvgIcon';
 import { ALL_TOOLS_LINK_LIST } from '@/constants/link-list';
 import { useLocalStorage } from '@/hooks/use-storage';

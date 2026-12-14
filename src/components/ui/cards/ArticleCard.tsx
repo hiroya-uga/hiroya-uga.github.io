@@ -35,7 +35,7 @@ export const ArticleCard = ({ type = 'default', article }: Readonly<Props>) => {
   return (
     <Link
       href={article.pathname}
-      className="group grid grid-rows-[auto_1fr] no-underline"
+      className="group grid grid-rows-[auto_1fr] rounded-md no-underline"
       aria-labelledby={titleId}
       aria-describedby={isCompact ? `${categoryId} ${timeId}` : `${categoryId} ${topicId} ${timeId}`}
     >

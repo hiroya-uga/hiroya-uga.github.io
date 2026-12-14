@@ -1,5 +1,5 @@
-import { NotesNavigation } from '@/components/domains/notes/NotesNavigation';
 import { NotesSearch } from '@/components/layouts/NotesLayout/client/NotesSearch';
+import { NotesNavigation } from '@/components/structures/NotesNavigation';
 import { ThemeSwitch } from '@/components/structures/ThemeSwitch';
 import { NOTES_NAVIGATION_ID } from '@/constants/id';
 import { BREADCRUMB_LABEL } from '@/constants/messages';

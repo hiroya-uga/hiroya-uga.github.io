@@ -1,7 +1,9 @@
 import { ARTICLE_PATH_PATTERN_LIST, type ArticleCategory, getSubCategoryName } from '@/constants/articles';
+import { ARTICLE_TAGS_ID, ARTICLE_YEARS_ID } from '@/constants/id';
+import { resolveYearOrSubcategoryHeading } from '@/utils/articles';
 import { type ArticleTagCount } from '@/utils/ssg-articles';
 import Link from 'next/link';
-import { Suspense, useId } from 'react';
+import { Suspense } from 'react';
 import { ArticleTagLinkList } from './ArticleTagLinkList';
 import { ArticleTagListWithTagQuery } from './ArticleTagListWithTagQuery';
 
@@ -12,13 +14,12 @@ interface Props {
 }
 
 export const ArticleFilterSideNav = ({ category, tagList, currentYearOrSubcategory }: Readonly<Props>) => {
-  const yearOrSubcategoryHeading = category === 'gunpla' ? 'シリーズ' : '過去ログ';
-  const id = useId();
+  const yearOrSubcategoryHeading = resolveYearOrSubcategoryHeading(category);
 
   return (
     <div className="w1024:w-248px w1024:ml-auto space-y-8">
-      <nav aria-labelledby={`${id}-tag`}>
-        <h2 className="bg-tertiary px-12PX py-1" id={`${id}-tag`}>
+      <nav aria-labelledby={ARTICLE_TAGS_ID}>
+        <h2 className="bg-tertiary px-12PX py-1" id={ARTICLE_TAGS_ID} tabIndex={-1}>
           タグで絞り込む
         </h2>
 
@@ -33,8 +34,8 @@ export const ArticleFilterSideNav = ({ category, tagList, currentYearOrSubcatego
         </div>
       </nav>
 
-      <nav aria-labelledby={id}>
-        <h2 className="bg-tertiary px-12PX py-1" id={id}>
+      <nav aria-labelledby={ARTICLE_YEARS_ID}>
+        <h2 className="bg-tertiary px-12PX py-1" id={ARTICLE_YEARS_ID} tabIndex={-1}>
           {yearOrSubcategoryHeading}
         </h2>
 

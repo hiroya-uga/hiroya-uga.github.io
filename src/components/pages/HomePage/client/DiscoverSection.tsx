@@ -1,6 +1,6 @@
 'use client';
 
-import { CardWithSymbol } from '@/components/ui/card/CardWithSymbol';
+import { CardWithSymbol } from '@/components/ui/cards/CardWithSymbol';
 import { NO_SUBSCRIBE } from '@/constants/hooks';
 import {
   EmojiLinkListItem,

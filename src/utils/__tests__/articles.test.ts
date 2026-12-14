@@ -1,6 +1,21 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveArticleImagePath, resolveCategoryDescription, resolveCategoryName } from '@/utils/articles';
+import {
+  resolveArticleImagePath,
+  resolveCategoryDescription,
+  resolveCategoryName,
+  resolveYearOrSubcategoryHeading,
+} from '@/utils/articles';
+
+describe('resolveYearOrSubcategoryHeading', () => {
+  it('gunplaはシリーズを返す', () => {
+    expect(resolveYearOrSubcategoryHeading('gunpla')).toBe('シリーズ');
+  });
+
+  it('gunpla以外は過去ログを返す', () => {
+    expect(resolveYearOrSubcategoryHeading('tech-blog')).toBe('過去ログ');
+  });
+});
 
 describe('resolveArticleImagePath', () => {
   it('相対パスをarticles配下の絶対パスに変換する', () => {

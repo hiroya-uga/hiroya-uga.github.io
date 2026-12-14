@@ -1,4 +1,4 @@
-import { ToolCard } from '@/components/ui/card/ToolCard';
+import { ToolCard } from '@/components/ui/cards/ToolCard';
 import { TOOLS_LINK_LIST } from '@/constants/link-list';
 import { JOB_ROLES_JA } from '@/constants/works';
 import { getMetadata } from '@/utils/get-metadata';

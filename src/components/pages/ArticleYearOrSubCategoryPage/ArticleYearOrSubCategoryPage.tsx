@@ -1,4 +1,4 @@
-import { ArticleListContent, ArticleListMain } from '@/components/structures/ArticleListMain';
+import { ArticleListContent, ArticleListContentsSkip, ArticleListMain } from '@/components/structures/ArticleListMain';
 import { GlobalFooter } from '@/components/structures/GlobalFooter';
 import { GlobalHeader } from '@/components/structures/GlobalHeader';
 import { ARTICLE_PATH_PATTERN_LIST, ArticleCategory, getSubCategoryName } from '@/constants/articles';
@@ -23,6 +23,7 @@ export const ArticleYearOrSubCategoryPage = async ({ pageTitle, description, cat
 
   return (
     <>
+      <ArticleListContentsSkip category={category} />
       <GlobalHeader layout="wide-content" />
 
       <ArticleListMain

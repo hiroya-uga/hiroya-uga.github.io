@@ -6,9 +6,9 @@ interface Props {
   id?: string;
 }
 
-export const NotesNavigation = ({ entries, id,  }: Props) => {
+export const NotesNavigation = ({ entries, id }: Props) => {
   return (
-    <nav id={id}  aria-label="Wikiʻoleナビゲーション">
+    <nav id={id} aria-label="Wikiʻoleナビゲーション">
       <NotesSidebarNav entries={entries} />
     </nav>
   );

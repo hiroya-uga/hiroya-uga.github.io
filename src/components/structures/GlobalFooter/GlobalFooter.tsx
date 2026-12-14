@@ -49,7 +49,11 @@ export const GlobalFooter = ({ additionalBreadcrumbs, currentPageTitle }: Props)
       )}
       {/* Linkコンポーネントを使うと別レイアウト階層に移動した時に layout.css が引き継がれてしまう */}
       <footer className={clsx(['pwa:hidden', isTop ? 'relative' : styles.root])}>
-        <div className={clsx([isTop ? 'bg-primary' : 'bg-(--x-color-background-footer) text-(--x-color-text-footer)'])}>
+        <div
+          className={clsx([
+            isTop ? 'bg-primary px-content-inline' : 'bg-(--x-color-background-footer) text-(--x-color-text-footer)',
+          ])}
+        >
           {!isTop && (
             <div className="max-w-structure bg-secondary px-content-inline relative mx-auto">
               <div className="w1024:absolute w1024:bottom-full w1024:right-[calc(var(--x-spacing-content-inline)-0.75rem)] w1024:py-1 mx-auto py-4 text-center">
@@ -74,15 +78,15 @@ export const GlobalFooter = ({ additionalBreadcrumbs, currentPageTitle }: Props)
               </div>
             </div>
           )}
-          <div className="max-w-structure px-content-inline mx-auto">
+          <div className={clsx(!isTop && 'px-content-inline')}>
             <div
               className={clsx(
                 // Articleページのゲージ分を含む padding-bottom が必要
-                'flow-root',
+                'mx-auto flow-root',
                 'w768:flex w768:flex-wrap w768:justify-center w768:gap-6',
                 isTop
                   ? ['max-w-content border-t-secondary mx-auto border-t py-12', 'w640:pt-32']
-                  : ['py-12', 'w768:pb-20 w768:pt-7'],
+                  : ['max-w-structure py-12', 'w768:pb-20 w768:pt-7'],
               )}
             >
               <ul className="w768:flex w768:grow w768:flex-wrap w768:justify-start w768:gap-y-2 text-xs">

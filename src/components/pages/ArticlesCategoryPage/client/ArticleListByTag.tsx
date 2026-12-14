@@ -4,6 +4,7 @@ import { ArticleListContent } from '@/components/structures/ArticleListMain/Arti
 import { RunButton } from '@/components/ui/buttons/RunButton';
 import { LoadingIcon } from '@/components/ui/media/LoadingIcon';
 import { type ArticleCategory } from '@/constants/articles';
+import { ARTICLE_LIST_ID } from '@/constants/id';
 import { type ArticleFrontMatter } from '@/utils/ssg-articles';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
@@ -86,7 +87,9 @@ export const ArticleListByTag = ({ category, tag, years, type }: Readonly<Props>
   return (
     <div className="space-y-8">
       {isEmpty ? (
-        <p>該当する記事はありません。</p>
+        <p id={ARTICLE_LIST_ID} tabIndex={-1}>
+          該当する記事はありません。
+        </p>
       ) : (
         <div ref={listContainerRef}>
           <ArticleListContent type={type} list={list} />

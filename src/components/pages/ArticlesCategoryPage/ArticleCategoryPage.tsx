@@ -1,4 +1,4 @@
-import { ArticleListContent, ArticleListMain } from '@/components/structures/ArticleListMain';
+import { ArticleListContent, ArticleListContentsSkip, ArticleListMain } from '@/components/structures/ArticleListMain';
 import { GlobalFooter } from '@/components/structures/GlobalFooter';
 import { GlobalHeader } from '@/components/structures/GlobalHeader';
 import { ArticleCategory } from '@/constants/articles';
@@ -22,6 +22,7 @@ export const ArticleCategoryPage = async ({ pageTitle, description, category }: 
 
   return (
     <>
+      <ArticleListContentsSkip category={category} />
       <GlobalHeader layout="wide-content" />
 
       <ArticleListMain title={pageTitle} description={description} category={category}>

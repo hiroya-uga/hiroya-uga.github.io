@@ -1,6 +1,7 @@
 import {
   ARTICLE_CATEGORY_DESCRIPTION_MAPPING,
   ARTICLE_CATEGORY_LABEL_MAPPING,
+  type ArticleCategory,
   ArticleCategoryLabel,
 } from '@/constants/articles';
 
@@ -19,6 +20,10 @@ export const resolveArticleImagePath = ({
   }
 
   return imagePath;
+};
+
+export const resolveYearOrSubcategoryHeading = (category: ArticleCategory) => {
+  return category === 'gunpla' ? 'シリーズ' : '過去ログ';
 };
 
 export const resolveCategoryName = (value: string): ArticleCategoryLabel => {

@@ -1,6 +1,7 @@
 'use client';
 
 import { ArticleCard } from '@/components/ui/cards/ArticleCard';
+import { ARTICLE_LIST_ID } from '@/constants/id';
 import { formattedDateString } from '@/utils/formatter';
 import { ArticleFrontMatter } from '@/utils/ssg-articles';
 import Link from 'next/link';
@@ -13,7 +14,12 @@ type Props = {
 export const ArticleListContent = ({ type = 'thumbnail', list }: Readonly<Props>) => {
   if (type === 'simple') {
     return (
-      <ul className="w640:grid w640:gap-4 w640:grid-cols-[auto_1fr] w640:space-y-0 space-y-6">
+      <ul
+        className="w640:grid w640:gap-4 w640:grid-cols-[auto_1fr] w640:space-y-0 space-y-6"
+        id={ARTICLE_LIST_ID}
+        tabIndex={-1}
+        aria-label="記事一覧"
+      >
         {list.map((article) => {
           return (
             <li
@@ -40,7 +46,12 @@ export const ArticleListContent = ({ type = 'thumbnail', list }: Readonly<Props>
 
   return (
     <div className="@container">
-      <ul className="@w400:grid-cols-2 @w800:grid-cols-3 gap-x-24PX @w1280:grid-cols-4 grid gap-y-8">
+      <ul
+        className="@w400:grid-cols-2 @w800:grid-cols-3 gap-x-24PX @w1280:grid-cols-4 grid gap-y-8"
+        id={ARTICLE_LIST_ID}
+        tabIndex={-1}
+        aria-label="記事一覧"
+      >
         {list.map((article) => {
           return (
             <li key={article.pathname} className="grid">

@@ -1,9 +1,9 @@
-import { NotesNavigation } from '@/components/domains/notes/NotesNavigation';
 import {
   ArticleCodeHighlightActivator,
   ArticleFootNoteActivator,
   ArticleSpeculationRulesActivator,
 } from '@/components/structures/ArticleMain/ArticleMainClient';
+import { NotesNavigation } from '@/components/structures/NotesNavigation';
 import { FOOTNOTES_HEADING_ID, TOC_ID } from '@/constants/id';
 import '@/libs/marked';
 import { NotesEntry, NotesFrontmatter } from '@/libs/notes';
