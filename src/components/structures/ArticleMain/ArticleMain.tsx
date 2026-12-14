@@ -11,8 +11,10 @@ import {
 } from '@/components/structures/ArticleMain/ArticleMainClient';
 
 import styles from '@/components/structures/ArticleMain/ArticleMain.module.css';
+import { ArticleCategory } from '@/constants/articles';
 import { ARTICLE_MAIN_ID, FOOTNOTES_HEADING_ID } from '@/constants/id';
 import clsx from 'clsx';
+import Link from 'next/link';
 
 const getSpeculationRules = (selector: string) =>
   JSON.stringify({
@@ -39,9 +41,10 @@ type Props = {
     content: string | Promise<string>;
     footnotes: [string, { html: string | Promise<string> }][];
   };
+  category: ArticleCategory;
 };
 
-export const ArticleMain = async ({ post }: Props) => {
+export const ArticleMain = async ({ post, category }: Props) => {
   const hasTags = Array.isArray(post.meta.topics) && 0 < post.meta.topics.length;
   const hasToc = post.toc;
 
@@ -91,7 +94,15 @@ export const ArticleMain = async ({ post }: Props) => {
             <ul className="text-secondary flex flex-wrap justify-end gap-2">
               {post.meta.topics?.map((tag: string) => (
                 <li key={tag}>
-                  <span>#{tag}</span>
+                  <Link
+                    href={{
+                      pathname: `/articles/${category}`,
+                      query: { tag },
+                    }}
+                    className="text-inherit no-underline hover:underline"
+                  >
+                    #{tag}
+                  </Link>
                 </li>
               ))}
             </ul>

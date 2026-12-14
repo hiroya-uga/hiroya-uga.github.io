@@ -42,7 +42,7 @@ export const ArticleDetailPage = async ({ post, category, yearOrSubcategory, pat
       <GlobalHeader layout="article-content" />
 
       <main className={styles.root}>
-        <ArticleMain post={post} />
+        <ArticleMain post={post} category={category} />
 
         <div className="mt-share-buttons bottom-12PX sticky pr-2">
           <p className="ml-auto w-fit">
