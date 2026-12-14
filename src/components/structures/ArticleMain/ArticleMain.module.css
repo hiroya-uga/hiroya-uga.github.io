@@ -622,6 +622,7 @@ html:has(.container) {
       font-size: 14px;
       line-height: 1;
       color: var(--x-color-text-primary);
+      touch-action: manipulation;
       background: var(--background-color-panel-primary);
       border: 1px solid var(--border-color-secondary);
       border-radius: 50%;
