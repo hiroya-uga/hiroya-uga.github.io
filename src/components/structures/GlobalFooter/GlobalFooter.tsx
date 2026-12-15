@@ -55,26 +55,28 @@ export const GlobalFooter = ({ additionalBreadcrumbs, currentPageTitle }: Props)
           ])}
         >
           {!isTop && (
-            <div className="max-w-structure bg-secondary px-content-inline relative mx-auto">
-              <div className="w1024:absolute w1024:bottom-full w1024:right-[calc(var(--x-spacing-content-inline)-0.75rem)] w1024:py-1 mx-auto py-4 text-center">
-                {/* m-0 for bootstrap pages */}
-                <ul
-                  className="w1024:justify-end w1024:gap-2 m-0 flex flex-wrap items-center justify-center gap-4 dark:invert"
-                  aria-label={t.snsLinks}
-                >
-                  {SNS_LINKS.map(({ href, alt, ...props }) => {
-                    return (
-                      <li key={href}>
-                        <a
-                          href={href}
-                          className="transition-bg group block rounded-xl p-3 [corner-shape:squircle] hover:bg-gray-200"
-                        >
-                          <Picture {...props} alt={alt} className="size-7" />
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
+            <div className="w1024:px-content-inline">
+              <div className="max-w-structure bg-secondary relative mx-auto overflow-x-clip">
+                <div className="w1024:absolute w1024:bottom-full w1024:right-[-12px] w1024:py-1 mx-auto py-4 text-center">
+                  {/* m-0 for bootstrap pages */}
+                  <ul
+                    className="w1024:justify-end w1024:gap-2 m-0 flex flex-wrap items-center justify-center gap-4 dark:invert"
+                    aria-label={t.snsLinks}
+                  >
+                    {SNS_LINKS.map(({ href, alt, ...props }) => {
+                      return (
+                        <li key={href}>
+                          <a
+                            href={href}
+                            className="transition-bg group block rounded-xl p-3 [corner-shape:squircle] hover:bg-gray-200"
+                          >
+                            <Picture {...props} alt={alt} className="size-7" />
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
               </div>
             </div>
           )}

@@ -10,7 +10,6 @@ import { formatValidStringArray } from '@/utils/formatter';
 import { hasItems } from '@/utils/types';
 
 type Props = {
-  label: string;
   value?: string;
   description?: string | string[];
   placeholder?: string;
@@ -23,7 +22,16 @@ type Props = {
   defaultValue?: string;
   children: SelectHTMLAttributes<HTMLSelectElement>['children'];
   onChange: SelectHTMLAttributes<HTMLSelectElement>['onChange'];
-};
+} & (
+  | {
+      label: string;
+      'aria-label'?: never;
+    }
+  | {
+      label?: never;
+      'aria-label': string;
+    }
+);
 
 const SelectFieldComponent = (
   { label, description = [], align = 'left', ...props }: Props,
@@ -36,12 +44,14 @@ const SelectFieldComponent = (
 
   return (
     <div>
-      <p>
-        <label htmlFor={id} className="block w-fit text-sm font-bold leading-snug">
-          {label}
-          {props.required && <Required />}
-        </label>
-      </p>
+      {label && (
+        <p>
+          <label htmlFor={id} className="block w-fit text-sm font-bold leading-snug">
+            {label}
+            {props.required && <Required />}
+          </label>
+        </p>
+      )}
 
       {hasDescription && (
         <div
