@@ -33,7 +33,13 @@ export const metadata: Metadata = {
 
 const initScript = fs.readFileSync(path.join(process.cwd(), 'src/scripts/init.js'), 'utf8').replaceAll(/\n|\s{2}/g, '');
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+interface Props {
+  children: React.ReactNode;
+  /** スキップリンク。ページごとに @skip スロットで定義する */
+  skip: React.ReactNode;
+}
+
+export default function RootLayout({ children, skip }: Readonly<Props>) {
   const theme = getTheme();
 
   return (
@@ -52,6 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: initScript }} />
       </head>
       <body id={BODY_ELEMENT_ID}>
+        {skip}
         <div id={DIALOG_PORTAL_ID} />
         <div
           id={DIALOG_TOAST_PORTAL_ID}

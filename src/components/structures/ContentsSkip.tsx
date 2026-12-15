@@ -13,7 +13,7 @@ export const ContentsSkip = ({ targets }: Readonly<Props>) => {
     >
       {targets.map((target) => (
         <li key={target.id} className="not-focus-within:sr-only list-none">
-          <a href={`#${target.id}`} className="text-high-contrast-reverse px-8PX bg-high-contrast block rounded-lg">
+          <a href={`#${target.id}`} className="text-high-contrast px-8PX bg-high-contrast-reverse block rounded-lg">
             {`${target.label}へスキップ`}
           </a>
         </li>
