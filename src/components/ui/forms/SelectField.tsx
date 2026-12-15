@@ -19,6 +19,8 @@ type Props = {
   min?: number;
   max?: number;
   align?: 'left' | 'center' | 'right';
+  /** true のとき、ラベルをセレクトボックスの左に並べる */
+  inline?: boolean;
   defaultValue?: string;
   children: SelectHTMLAttributes<HTMLSelectElement>['children'];
   onChange: SelectHTMLAttributes<HTMLSelectElement>['onChange'];
@@ -34,7 +36,7 @@ type Props = {
 );
 
 const SelectFieldComponent = (
-  { label, description = [], align = 'left', ...props }: Props,
+  { label, description = [], align = 'left', inline = false, ...props }: Props,
   ref: Ref<HTMLTextAreaElement | HTMLSelectElement>,
 ) => {
   const id = useId();
@@ -43,7 +45,7 @@ const SelectFieldComponent = (
   const descriptionId = hasDescription ? `${id}-description` : undefined;
 
   return (
-    <div>
+    <div className={clsx([inline && 'gap-x-8PX grid grid-cols-[auto_1fr] items-center'])}>
       {label && (
         <p>
           <label htmlFor={id} className="block w-fit text-sm font-bold leading-snug">
@@ -69,7 +71,7 @@ const SelectFieldComponent = (
         </div>
       )}
 
-      <p className="mt-2">
+      <p className={clsx([inline === false && 'mt-2'])}>
         <select
           {...props}
           id={id}
