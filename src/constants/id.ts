@@ -4,6 +4,7 @@ export const ARTICLE_MAIN_ID = 'ARTICLE_CONTENT';
 export const ARTICLE_LIST_ID = 'anchor-article-list';
 export const ARTICLE_TAGS_ID = 'anchor-article-tags';
 export const ARTICLE_YEARS_ID = 'anchor-article-years';
+export const VISION_DEFICIENCY_CONTROLLER_ID = 'anchor-vision-deficiency-controller';
 
 export const DIALOG_PORTAL_ID = 'DIALOG_PORTAL';
 export const DIALOG_TOAST_PORTAL_ID = 'TOAST_PORTAL';

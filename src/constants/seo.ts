@@ -496,6 +496,11 @@ export const SEO: Record<
     languages: { ja: '/tools/speech-synthesis', en: '/tools/speech-synthesis/en' },
     locale: 'en_US',
   },
+  '/tools/vision-deficiency-playground': {
+    title: 'Vision Deficiency Playground',
+    afterSubTitle: '色覚特性や視覚特性で見えにくくなる表現のサンプル集',
+    description: '色覚特性やぼやけ、コントラスト低下によって読めなくなる配色や表現のサンプル集です。',
+  },
   '/tools/touch-event-touches': {
     title: 'TouchEvent.touches Playground',
     description: 'デバイスのタッチ操作が利用可能か、何本の指でタッチできるのかをテストできます。',
