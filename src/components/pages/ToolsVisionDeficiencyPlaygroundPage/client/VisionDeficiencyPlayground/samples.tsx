@@ -90,9 +90,10 @@ const SeatSample = ({ isImproved }: Readonly<SeatSampleProps>) => {
               style={{ backgroundColor: isOccupied ? occupied : available }}
             >
               {isImproved && isOccupied ? (
-                <span>
+                <span className="gap-1PX flex items-center justify-between">
                   <span className="sr-only">満席</span>
-                  <span aria-hidden="true">×</span> {seat}
+                  <span aria-hidden="true">×</span>
+                  <span>{seat}</span>
                 </span>
               ) : (
                 seat
