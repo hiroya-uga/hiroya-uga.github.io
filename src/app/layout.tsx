@@ -10,6 +10,7 @@ import { Suspense } from 'react';
 import { Comment } from '@/components/jokes/Comment';
 import { Console } from '@/components/jokes/Console';
 import { GrassAchievement } from '@/components/jokes/GrassAchievement';
+import { FocusStartingPointReset } from '@/components/layouts/FocusStartingPointReset';
 import { Analytics } from '@/components/ui/features/Analytics';
 import { LoadWebComponents } from '@/components/WebComponents';
 import { BODY_ELEMENT_ID, DIALOG_PORTAL_ID, DIALOG_TOAST_PORTAL_ID, SVG_PORTAL_ID } from '@/constants/id';
@@ -58,6 +59,9 @@ export default function RootLayout({ children, skip }: Readonly<Props>) {
         <script dangerouslySetInnerHTML={{ __html: initScript }} />
       </head>
       <body id={BODY_ELEMENT_ID}>
+        {/* Next.js はソフトナビゲーション後にフォーカスを動かさず、Tab がクリックしたリンクの位置から始まってスキップリンクを飛ばすため、先頭に戻す */}
+        {/* 16.4.6 の layout-router.js に resetting focus on navigation is deferred とある。Next.js が対応したら外す */}
+        <FocusStartingPointReset />
         {skip}
         <div id={DIALOG_PORTAL_ID} />
         <div
