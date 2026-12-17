@@ -1,4 +1,3 @@
-import { Button } from '@/components/ui/buttons/Button';
 import { ArticleCard } from '@/components/ui/cards/ArticleCard';
 import { ArticleCategoryLinkList } from '@/components/ui/features/ArticleCategoryLinkList';
 import { SvgIcon } from '@/components/ui/media/SvgIcon';
@@ -92,28 +91,34 @@ export const CategoriesSection = () => {
           </ul>
 
           <div className="w640:mt-64px w640:pl-1 mt-12 pl-2">
-            <h3 className={clsx(['mb-paragraph text-xl font-bold', 'w640:text-[2rem]'])}>Articles</h3>
+            <h3 className={clsx(['text-2xl font-bold', 'w640:text-[2rem]'])}>
+              <Link
+                href="/articles"
+                className="group grid w-fit grid-cols-[auto_1fr] items-center gap-2 text-inherit no-underline [--x-fill:currentColor] hover:underline"
+              >
+                <span>Articles</span>
+                <SvgIcon
+                  name="arrow-left"
+                  alt=""
+                  className="group-hover:translate-x-3PX mt-1 size-[0.25lh] rotate-180 transition-transform"
+                />
+              </Link>
+            </h3>
 
-            <p className="mt-paragraph">最近更新された記事の一覧です。</p>
+            <p className="mt-1">最近更新された記事の一覧です。</p>
 
             <ul
               className={clsx([
-                // 1.875の875*0.75
-                'w640:mt-[calc(var(--spacing-paragraph)+0.65625em)]',
                 'w640:grid-cols-3 w640:text-base w640:gap-y-[calc(var(--spacing-paragraph)+0.65625em)] w640:gap-x-24PX',
-                'mt-paragraph gap-x-16PX gap-y-paragraph text-14px w500:grid-cols-2 grid',
+                'gap-x-16PX gap-y-paragraph text-14px w500:grid-cols-2 grid',
+                // 1.875の875*0.75
+                'mt-[calc(var(--spacing-paragraph)+0.65625em)]',
               ])}
             >
               <ArticleListForTop />
             </ul>
 
-            <p className="mt-8 grid place-items-center">
-              <Button href="/articles/" color="secondary">
-                記事一覧をもっと見る
-              </Button>
-            </p>
-
-            <div className="mt-16">
+            <div className="mt-12">
               <ArticleCategoryLinkList />
             </div>
           </div>
