@@ -81,14 +81,27 @@ export const SampleContent = ({ sample, activeSimulations, caption, isImproved }
           hasSimulation === false && 'w640:max-w-1/2 delay-300',
         ])}
       >
-        <div className="mt-paragraph">
-          {sample.descriptions.map((description) => {
-            return <p key={description}>{description}</p>;
-          })}
+        <div
+          className={clsx([
+            // height: auto は補間できないため、grid の行を 0fr ⇔ 1fr で切り替えて高さを動かす
+            'grid transition-[grid-template-rows,margin-top,opacity,visibility] motion-reduce:transition-none',
+            isImproved ? 'invisible grid-rows-[0fr] opacity-0' : 'mt-paragraph visible grid-rows-[1fr] opacity-100',
+          ])}
+        >
+          <div className="min-h-0 overflow-hidden">
+            {sample.descriptions.map((description) => {
+              return <p key={description}>{description}</p>;
+            })}
+          </div>
         </div>
 
-        <div className="mt-paragraph p-8PX bg-success grid grid-cols-[auto_1fr] rounded-sm">
-          <h3 className="font-bold">対策：</h3>
+        <div
+          className={clsx([
+            isImproved || 'mt-paragraph',
+            'p-8PX bg-success grid grid-cols-[auto_1fr] rounded-sm transition-[margin-top]',
+          ])}
+        >
+          <h3 className="font-bold">改善ポイント：</h3>
           <div>
             {sample.solutions.map((solution) => {
               return <p key={solution}>{solution}</p>;
