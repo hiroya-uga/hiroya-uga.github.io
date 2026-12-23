@@ -334,21 +334,17 @@ html:has(.container) {
   }
 
   dl {
-    padding-right: 1ic;
-    padding-left: 2ic;
-    font-size: var(--x-list-font-size);
+    padding-left: 1ic;
 
     > div:not(:first-child) {
       margin-top: 1em;
     }
 
     dt {
-      margin-left: -2ic;
+      padding-left: 1px;
+      margin-left: -1ic;
       font-weight: bold;
-    }
-
-    dd {
-      /* font-size: var(--x-list-font-size); */
+      color: var(--color-secondary);
     }
   }
 
