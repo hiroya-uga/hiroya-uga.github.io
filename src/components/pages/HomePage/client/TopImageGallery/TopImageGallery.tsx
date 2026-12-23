@@ -136,7 +136,6 @@ export const TopImageGallery = ({ galleryId, galleryToggleButtonRef, galleryStat
                   style={getCSSRowVariables(itemIndex, lineIndex)}
                   className={clsx([
                     styles.item,
-                    'self-stretch',
                     'animate-fade-up bg-secondary group relative overflow-hidden rounded-[8px]',
                     getClassNameForPhotoItem(itemIndex),
                   ])}
