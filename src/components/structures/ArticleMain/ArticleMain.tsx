@@ -50,10 +50,10 @@ export const ArticleMain = async ({ post, category }: Props) => {
 
   return (
     <article className={styles.root}>
-      <div className={clsx(styles.hero, 'w640:px-content-inline w1520:pl-10 w640:mb-14 w640:mt-8 mb-8 px-2')}>
+      <div className={clsx(styles.hero, 'w640:mb-14 w640:mt-8 mb-8')}>
         <div
           className={clsx([
-            'mx-auto text-center',
+            '@container mx-auto text-center',
             hasTags === true && 'w640:pt-20 pt-12',
             hasTags === false && 'w640:py-20 py-12',
           ])}
@@ -61,7 +61,7 @@ export const ArticleMain = async ({ post, category }: Props) => {
           <h1
             className={clsx([
               styles.h1,
-              'wrap-anywhere w640:text-4xl text-2xl',
+              'wrap-anywhere w640:text-4xl w640:px-content-inline w1520:pl-10 px-2 text-2xl',
               post.meta.title?.endsWith('。') && 'w800:pl-[0.5em]',
             ])}
           >
@@ -69,7 +69,7 @@ export const ArticleMain = async ({ post, category }: Props) => {
               const key = `${title}-${index}`;
 
               return (
-                <span key={key} className="w400:inline-block w400:whitespace-pre-wrap">
+                <span key={key} className="w400:inline-block w400:whitespace-pre-wrap last:inline-block">
                   {/* {title.split('`').map((part, partIndex) => {
                       if (part === '') {
                         return null;
@@ -89,7 +89,7 @@ export const ArticleMain = async ({ post, category }: Props) => {
           <ArticleInformation publishedAt={post.meta.publishedAt} updatedAt={post.meta.updatedAt} />
         </div>
         {hasTags && (
-          <div className="w640:mt-13.5 mt-5 flex flex-wrap justify-end pb-1 text-right text-xs">
+          <div className="w640:mt-13.5 mt-5 flex flex-wrap justify-end px-2 pb-1 text-right text-xs">
             {/* <p>この記事のテーマ：</p> */}
             <ul className="text-secondary flex flex-wrap justify-end gap-2">
               {post.meta.topics?.map((tag: string) => (

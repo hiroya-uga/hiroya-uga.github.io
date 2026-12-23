@@ -102,7 +102,7 @@ export const ArticleInformation = ({ publishedAt, updatedAt }: ArticleInformatio
       : ({ shouldShowUpdate: false } as const);
 
   return (
-    <p className="w640:mt-4 w640:text-sm text-secondary mt-3 text-xs">
+    <p className="w640:mt-4 @w640:text-sm text-secondary w640:px-content-inline w1520:pl-10 text-10px @w400:text-xs mt-3 px-2">
       <span
         className={clsx([
           'noscript:hidden delay-300 duration-700',
@@ -121,7 +121,7 @@ export const ArticleInformation = ({ publishedAt, updatedAt }: ArticleInformatio
         <time dateTime={publishedAt} className="mr-2">
           {formattedDateString(publishedAt ? new Date(publishedAt) : new Date())}
         </time>
-        <span ref={ref} className="min-h-lh" />
+        <span ref={ref} className="min-h-lh inline-block" />
       </span>
       <noscript>
         <span className="animate-fade-in block opacity-0 [animation-delay:300ms]">
