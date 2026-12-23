@@ -23,6 +23,8 @@ const lineSeedJp = LINE_Seed_JP({
   display: 'swap',
   variable: '--font-line-seed-jp',
   adjustFontFallback: false,
+  // Slackbot は先頭 32KB しか読まない。unicode-range 分割の全ファイルを preload すると og:* がその範囲外に押し出される
+  preload: false,
 });
 
 export const metadata: Metadata = {
