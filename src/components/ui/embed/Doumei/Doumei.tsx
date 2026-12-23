@@ -4,7 +4,7 @@ import { SupportSpaScripts } from '@/components/ui/features/SupportSpaScripts';
 const WEB_10_UNITE_SCRIPTS = [
   {
     src: 'https://gebecy.github.io/web10unite/onionring-variables.js',
-    integrity: 'sha384-k1DGJHB2qqfJz5gZoo6AINW3ybBeDkVRHqhKWo6JqlVpV5z7oz/u9qed/2437lo3',
+    integrity: 'sha384-xBwSImq3tXwLL1hx1aCCuQD7UcyL6AdlbclZnezq0aAX5TDuEaNZmn08p7B2JKTu',
   },
   {
     src: 'https://gebecy.github.io/web10unite/onionring-widget.js',
