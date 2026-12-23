@@ -1059,14 +1059,14 @@ html:has(.container) {
   }
 
   caption {
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 16px;
     font-size: 0.75rem;
     border-bottom: 1px solid var(--border-color-primary);
   }
 
   th,
   td {
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 16px;
     text-align: left;
 
     &[class~="center"] {
@@ -1095,6 +1095,7 @@ html:has(.container) {
     border-right: 2px solid var(--border-color-primary);
   }
 
+  caption,
   thead {
     background-color: var(--background-color-table-header);
   }
