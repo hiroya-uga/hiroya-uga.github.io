@@ -159,11 +159,17 @@ html:has(.container) {
     }
 
     [class~="anchor"] {
+      --x-color: #5e7387;
       --x-width: calc(var(--x-font-size) * var(--x-line-height));
+
+      [data-theme="dark"] & {
+        --x-color: #a58c58;
+      }
 
       position: absolute;
       top: 0;
       left: calc((var(--x-padding-left) - var(--x-width)));
+      z-index: 1;
       display: grid;
       place-items: center;
       width: var(--x-width);
@@ -172,20 +178,18 @@ html:has(.container) {
       font-size: 1rem;
       font-weight: normal;
       line-height: 1;
+      color: var(--x-color, inherit);
       text-align: center;
       border-radius: 50%;
+      transition: color 0.3s ease-out;
 
       &::before {
         content: "§";
-        opacity: 0.5;
-        transition: opacity 0.3s ease-out;
       }
     }
     [class~="anchor"]:focus,
     &:hover [class~="anchor"] {
-      &::before {
-        opacity: 1;
-      }
+      color: var(--color-link);
     }
     [class~="anchor"] span {
       position: absolute;
@@ -202,7 +206,9 @@ html:has(.container) {
         left: 0;
         font-size: 100%;
         transform: translateX(-100%);
-        transition: transform 0.3s ease-out;
+        transition:
+          transform 0.3s ease-out,
+          color 0.3s ease-out;
       }
     }
 
@@ -224,6 +230,8 @@ html:has(.container) {
 }
 
 .article {
+  line-break: strict;
+
   > :not(:first-child):not(section),
   :where(section > :not(:first-child)) {
     margin-top: var(--x-spacing-y);

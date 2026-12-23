@@ -39,8 +39,8 @@ export const CardWithSymbol = ({ href, title, symbol, description }: Readonly<Pr
           </span>
           <span
             className={clsx([
-              'inline-block underline decoration-transparent transition-[text-decoration-color] duration-200 group-hover:decoration-current',
-              '@w280:w-[calc(70%-14px)] @w280:inline',
+              'inline-block underline decoration-transparent transition-[text-decoration-color] duration-200 [word-break:auto-phrase] group-hover:decoration-current',
+              '@w280:inline',
             ])}
           >
             {title}
@@ -48,7 +48,7 @@ export const CardWithSymbol = ({ href, title, symbol, description }: Readonly<Pr
         </Link>
       </p>
       {description && (
-        <p className={clsx(['@w280:text-justify', 'text-sm'])} id={descriptionId}>
+        <p className="@w280:text-left @w280:[word-break:auto-phrase] text-justify text-sm" id={descriptionId}>
           {description}
         </p>
       )}

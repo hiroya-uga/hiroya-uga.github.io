@@ -75,7 +75,7 @@ export const ArticleCard = ({ type = 'default', article }: Readonly<Props>) => {
       </div>
 
       <div className={clsx(['px-1PX pt-3', isCompact && 'grid grid-rows-[1fr_auto]'])}>
-        <div className="pb-1 leading-snug group-hover:underline" id={titleId}>
+        <div className="pb-1 leading-snug [word-break:auto-phrase] group-hover:underline" id={titleId}>
           {article.title.replaceAll('\n', '')}
         </div>
 

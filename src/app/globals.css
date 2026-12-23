@@ -581,6 +581,30 @@
     overflow-wrap: anywhere;
   }
 
+  pre,
+  time,
+  code,
+  input:where(:not([type="button"], [type="submit"], [type="reset"])),
+  textarea,
+  [contenteditable] {
+    text-autospace: no-autospace;
+    text-spacing-trim: space-all;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  caption,
+  th,
+  td,
+  summary {
+    word-break: auto-phrase;
+    text-wrap: balance;
+  }
+
   th,
   td {
     vertical-align: baseline;
