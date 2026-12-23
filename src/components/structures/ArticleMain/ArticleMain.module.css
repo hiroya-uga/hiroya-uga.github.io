@@ -564,6 +564,8 @@ html:has(.container) {
       grid-template-columns: minmax(0, max-content);
       justify-content: center;
       width: fit-content;
+      /* fit-content は最小内容幅を下限にするため、定義前の固定幅がスライドを押し広げる */
+      max-width: 100%;
       padding-left: 0;
       margin-bottom: 0;
       counter-increment: image-carousel;
@@ -571,6 +573,11 @@ html:has(.container) {
 
       &::before {
         display: none;
+      }
+
+      /* 画像のラッパーは margin-inline: auto で fit-content になり、同じ理由で列からはみ出す */
+      > :first-child {
+        max-width: 100%;
       }
 
       &::scroll-marker {
@@ -589,6 +596,13 @@ html:has(.container) {
         outline: 2px solid var(--x-color-text-link);
         outline-offset: 2px;
       }
+    }
+
+    /* 定義前は中身が空で、内容幅に縮むスライド内では幅 0 に潰れる。定義後も width を残すと Safari で画像が縮まない。max-width はインライン style に負けるため変数で渡す */
+    customされたimg要素ˆ-ˆ:not(:defined) {
+      --x-max-width: 100%;
+
+      width: var(--x-width);
     }
 
     [class~="image-carousel__caption"] {
