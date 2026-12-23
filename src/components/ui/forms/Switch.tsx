@@ -23,7 +23,7 @@ export const Switch = ({ dispatch, label, ...props }: Readonly<Props>) => {
         'before:aspect-square before:h-[calc(100%-2px)] before:bg-white',
         'before:rounded-[50%] before:transition-transform',
         isChecked && 'before:translate-x-32PX',
-        isChecked ? 'border-green-400 bg-green-400' : 'border-secondary bg-gray-400',
+        isChecked ? 'border-accent bg-accent' : 'border-secondary bg-[#8D95A5]',
         props.disabled && 'opacity-40',
       ])}
     >

@@ -98,7 +98,7 @@ export const SampleContent = ({ sample, activeSimulations, caption, isImproved }
         <div
           className={clsx([
             isImproved || 'mt-paragraph',
-            'p-8PX bg-success grid grid-cols-[auto_1fr] rounded-sm transition-[margin-top]',
+            'p-8PX bg-success w640:grid w640:grid-cols-[auto_1fr] rounded-sm transition-[margin-top]',
           ])}
         >
           <h3 className="font-bold">改善ポイント：</h3>

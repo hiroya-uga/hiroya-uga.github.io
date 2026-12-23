@@ -186,7 +186,7 @@ const ScheduleSample = ({ isImproved }: Readonly<ScheduleSampleProps>) => {
             <li key={day} className="grid gap-1 font-bold">
               <span className="text-sm">{day}</span>
               <span
-                className="rounded px-1 py-2 text-sm text-white"
+                className="rounded py-2 text-sm text-white"
                 style={{ backgroundColor: CONFUSING_COLORS.schedule[category] }}
               >
                 {isImproved && <span className="block text-xs">{SCHEDULE_LABELS[category]}</span>}

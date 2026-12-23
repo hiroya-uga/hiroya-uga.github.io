@@ -99,7 +99,7 @@
     /* ---------------------------------------------------------------------------------------------
     /* NEW
     /* ------------------------------------------------------------------------------------------ */
-    --x-color-accent: #f48287;
+    --x-color-accent: #f2686f;
     --x-color-text-primary: #dbdbdb;
     --x-color-text-secondary: #e3dace;
     --x-color-text-low-contrast: #e3e3e3;
@@ -619,6 +619,7 @@
 
   input {
     font-size: 1rem;
+    accent-color: var(--x-color-accent);
 
     &[type="color"] {
       &::-webkit-color-swatch-wrapper,
