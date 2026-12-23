@@ -350,6 +350,40 @@ describe('marked-custom', () => {
     });
   });
 
+  describe('list: definition-list', () => {
+    test('全項目が「**用語**：説明」の ul は dl / dt / dd になる', () => {
+      const html = markedParse(FILE, '- **優良誤認表示**：品質の誤認\n- **有利誤認表示**：価格の誤認') as string;
+      expect(html).toContain('<dl>');
+      expect(html).toContain('<div><dt>優良誤認表示</dt><dd>品質の誤認</dd></div>');
+      expect(html).toContain('<div><dt>有利誤認表示</dt><dd>価格の誤認</dd></div>');
+      expect(html).not.toContain('<ul>');
+      expect(html).not.toContain('<strong>');
+    });
+
+    test('半角コロン区切りでも dl になり、コロン直後の空白は dd に含まれない', () => {
+      const html = markedParse(FILE, '- **npm**: `.npmrc` を設定') as string;
+      expect(html).toContain('<dt>npm</dt><dd><code>.npmrc</code> を設定</dd>');
+    });
+
+    test('dd 内のインライン記法と脚注参照がレンダリングされる', () => {
+      const html = markedParse(FILE, '- **pnpm**：**デフォルトで無効**[^1]\n\n[^1]: 脚注') as string;
+      expect(html).toContain('<dd><strong>デフォルトで無効</strong><sup');
+      expect(html).toContain('href="#note-1"');
+    });
+
+    test('1項目でも形式を満たさなければ通常の ul になる', () => {
+      const html = markedParse(FILE, '- **用語**：説明\n- ただのテキスト') as string;
+      expect(html).toContain('<ul>');
+      expect(html).not.toContain('<dl>');
+    });
+
+    test('ol は形式を満たしても dl にならない', () => {
+      const html = markedParse(FILE, '1. **用語**：説明\n2. **用語2**：説明2') as string;
+      expect(html).toContain('<ol>');
+      expect(html).not.toContain('<dl>');
+    });
+  });
+
   describe('list: image-list', () => {
     test('画像2枚のリストは image-diff-viewer になる', () => {
       const html = markedParse(

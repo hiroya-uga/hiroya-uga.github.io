@@ -702,6 +702,25 @@ const renderListToken = (t: ListToken): string => {
   return `<${tag}${startAttr}>\n${body}\n</${tag}>`;
 };
 
+/** `- **用語**：説明` を dt / dd の組として取り出す。全角・半角どちらのコロンも区切りとみなす */
+const DEFINITION_ITEM_PATTERN = /^\*\*([^*\n]+)\*\*[：:][ \t]*([^\n]+)$/;
+
+const extractDefinitionItems = (t: ListToken): { term: string; description: string }[] | null => {
+  if (t.ordered || t.items.length === 0) {
+    return null;
+  }
+
+  const definitions = t.items.map((item) => DEFINITION_ITEM_PATTERN.exec(item.text.trim()));
+  if (definitions.some((match) => match === null)) {
+    return null;
+  }
+
+  return definitions.map((match) => ({
+    term: match?.[1] ?? '',
+    description: match?.[2] ?? '',
+  }));
+};
+
 const overrideListExtension: TokenizerAndRendererExtension = {
   name: 'list',
   level: 'block',
@@ -788,6 +807,18 @@ const overrideListExtension: TokenizerAndRendererExtension = {
           <span aria-hidden="true" class="image-diff-viewer__thumb">↔</span>
         </p>
       </div>`;
+    }
+
+    const definitionItems = extractDefinitionItems(t);
+    if (definitionItems !== null) {
+      // 用語の強調は dt のスタイルで表すので strong は付けない
+      const groups = definitionItems
+        .map(
+          ({ term, description }) =>
+            `<div><dt>${marked.parseInline(term, { async: false })}</dt><dd>${marked.parseInline(description, { async: false })}</dd></div>`,
+        )
+        .join('\n');
+      return `<dl>\n${groups}\n</dl>`;
     }
 
     const tag = t.ordered ? 'ol' : 'ul';

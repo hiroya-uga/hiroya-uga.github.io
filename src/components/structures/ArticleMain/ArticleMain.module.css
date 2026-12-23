@@ -229,8 +229,8 @@ html:has(.container) {
     margin-top: var(--x-spacing-y);
   }
 
-  > ul:not(:first-child):not(section),
-  ul:where(section > :not(:first-child)) {
+  > :is(ul, dl):not(:first-child):not(section),
+  :is(ul, dl):where(section > :not(:first-child)) {
     margin-top: calc(var(--x-spacing-y) * 0.85);
   }
 
@@ -331,6 +331,25 @@ html:has(.container) {
   > :is(ul, ol),
   > section > :is(ul, ol) {
     font-size: var(--x-list-font-size);
+  }
+
+  dl {
+    padding-right: 1ic;
+    padding-left: 2ic;
+    font-size: var(--x-list-font-size);
+
+    > div:not(:first-child) {
+      margin-top: 1em;
+    }
+
+    dt {
+      margin-left: -2ic;
+      font-weight: bold;
+    }
+
+    dd {
+      /* font-size: var(--x-list-font-size); */
+    }
   }
 
   li {
