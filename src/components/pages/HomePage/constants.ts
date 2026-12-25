@@ -47,7 +47,7 @@ export const photoDataList: PhotoData[] = [
     flickr: 'https://flic.kr/p/2s6oGqq',
     date: '2020.01.12',
     width: 1920,
-    height: 1278,
+    height: 1277,
   },
   {
     src: '/images/main-shinjuku-public-phones.webp',
@@ -132,8 +132,8 @@ export const photoDataList: PhotoData[] = [
     description: 'AF-S Nikkor 50mm f/1.8G + Nikon D7200',
     flickr: 'https://flic.kr/p/2s2VToA',
     date: '2019.08.11',
-    width: 1459,
-    height: 973,
+    width: 1453,
+    height: 969,
   },
   {
     src: '/images/main-umayabashi.webp',
