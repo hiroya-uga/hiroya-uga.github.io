@@ -147,7 +147,7 @@ export const photoDataList: PhotoData[] = [
     height: 1278,
   },
   {
-    src: '/images/main-hyotan-onsen.webp',
+    src: '/images/dsc-4968.webp',
     alt: 'モノクロ写真。温泉の配管から湯けむりが立ちのぼり、奥に和風建築と山が見える。',
     caption: 'ひょうたん温泉（別府・大分）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
