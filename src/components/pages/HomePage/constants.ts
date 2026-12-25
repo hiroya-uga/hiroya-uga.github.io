@@ -233,7 +233,7 @@ export const photoDataList: PhotoData[] = [
     height: 1278,
   },
   {
-    src: '/images/main-shinjuku-south-gate.webp',
+    src: '/images/dsc-5434.webp',
     alt: 'モノクロ写真。夜のNEWoMANとJR新宿駅の看板の前を、自転車に乗った人がぶれて横切る。',
     caption: 'ニュウマン新宿（新宿・東京）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
