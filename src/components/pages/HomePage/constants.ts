@@ -306,7 +306,7 @@ export const photoDataList: PhotoData[] = [
     height: 1278,
   },
   {
-    src: '/images/main-link-square.webp',
+    src: '/images/dsc-0295.webp',
     alt: '黄色い縁取りのエスカレーターとガラスの手すりを、上から見下ろしている。',
     caption: 'リンクスクエア新宿（代々木・東京）',
     description: 'Tamron SP 24-70mm F/2.8 Di VC USD G2 (Model A032) + FTZ + Nikon Z 6',
@@ -316,7 +316,7 @@ export const photoDataList: PhotoData[] = [
     height: 1278,
   },
   {
-    src: '/images/main-fujimibashi.webp',
+    src: '/images/dsc-8787.webp',
     alt: '日没後の青い空の下、ライトアップされたレインボーブリッジと街の明かりが映っている水面が、長秒露光で薄く滑らかになっている。',
     caption: '富士見橋（豊洲・東京）',
     description: 'Tamron SP 24-70mm F/2.8 Di VC USD G2 (Model A032) + Nikon D7200',
