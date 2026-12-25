@@ -157,6 +157,17 @@ export const photoDataList: PhotoData[] = [
     height: 1277,
   },
   {
+    src: '/images/dsc-5188.webp',
+    alt: '夕焼けで青からオレンジに変わる空の下、霞んだ雲海の向こうに富士山のシルエットが小さく見える。',
+    caption: '富士山（上空）',
+    description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
+    instagram: 'DhYEm0kI9s2',
+    flickr: 'https://flic.kr/p/2sdSfo4',
+    date: '2024.12.15',
+    width: 1920,
+    height: 1080,
+  },
+  {
     src: '/images/main-kiryucoco.webp',
     alt: 'オレンジ色の髪と竜の角を持つキャラクター桐生ココのぬいぐるみが、紅葉とオレンジ色のバラに囲まれている。',
     caption: '東京ドームシティ（後楽園・東京）',
