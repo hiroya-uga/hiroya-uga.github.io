@@ -7,7 +7,7 @@ export type PhotoData = ImageData & {
 
 export const photoDataList: PhotoData[] = [
   {
-    src: '/images/main-window.webp',
+    src: '/images/dsc-8720.webp',
     alt: '雨粒のついた窓ガラス越しにピントが合い、夜の街の光が玉ボケになっている。',
     caption: '窓（新宿・東京）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
@@ -17,7 +17,7 @@ export const photoDataList: PhotoData[] = [
     height: 1277,
   },
   {
-    src: '/images/main-taxi.webp',
+    src: '/images/dsc-7741.webp',
     alt: '夜の西新宿の高層ビル街で、信号待ちをしている白いタクシーが煽り気味で写っている。',
     caption: 'タクシー（新宿・東京）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
@@ -39,7 +39,7 @@ export const photoDataList: PhotoData[] = [
     height: 1278,
   },
   {
-    src: '/images/main-enoshima.webp',
+    src: '/images/dsc-3103.webp',
     alt: '遠くの山並みの上に朝日が昇り、海に小舟が浮かんでいる。手前には砂浜が広がる。',
     caption: '日の出（江ノ島・神奈川）',
     description: 'Tamron SP 24-70mm F/2.8 Di VC USD G2 (Model A032) + FTZ + Nikon Z 6',
@@ -189,7 +189,7 @@ export const photoDataList: PhotoData[] = [
     height: 1277,
   },
   {
-    src: '/images/main-keishoan.webp',
+    src: '/images/dsc-1785.webp',
     alt: '青もみじの奥にお堂があり、石段が続いている。お堂の中で白い服の人が弓を引いている。',
     caption: '円覚寺 桂昌庵（鎌倉・神奈川）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
@@ -200,7 +200,7 @@ export const photoDataList: PhotoData[] = [
     height: 2886,
   },
   {
-    src: '/images/main-kamiisonotorii.webp',
+    src: '/images/dsc-8297.webp',
     alt: '海の岩の上に立つ鳥居。長時間露光で波が白くなめらかに写り、空は青い。',
     caption: '神磯の鳥居（大洗・茨城）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
@@ -211,7 +211,7 @@ export const photoDataList: PhotoData[] = [
     height: 1277,
   },
   {
-    src: '/images/main-yamanakako.webp',
+    src: '/images/dsc-6323.webp',
     alt: '黄色いひまわりにミツバチがとまろうとしている様子。背景は緑にぼけている。',
     caption: '花の都公園（山中湖・山梨）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
@@ -222,7 +222,7 @@ export const photoDataList: PhotoData[] = [
     height: 1278,
   },
   {
-    src: '/images/main-minokakeiwa.webp',
+    src: '/images/dsc-6173.webp',
     alt: '黒い影になった海の岩の上に、星空が広がっている。',
     caption: '蓑掛岩（南伊豆・静岡）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
