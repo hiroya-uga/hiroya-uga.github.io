@@ -146,7 +146,7 @@ export const KaprekarNumberContent = () => {
           setTryCount(i + 1);
 
           if (currentNumberRef.current === next) {
-            result.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            result.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             clearInterval(intervalId.current);
             setIsRunning(false);
             result.insertAdjacentHTML(
@@ -156,7 +156,7 @@ export const KaprekarNumberContent = () => {
             return;
           }
 
-          result.lastElementChild?.scrollIntoView({ behavior: 'instant', block: 'end' });
+          result.lastElementChild?.scrollIntoView({ behavior: 'instant', block: 'nearest' });
           currentNumberRef.current = next;
           i++;
 
@@ -178,18 +178,10 @@ export const KaprekarNumberContent = () => {
   return (
     <>
       <form
-        onSubmit={
-          isRunning
-            ? (e) => {
-                e.preventDefault();
-                startCalculation({ abort: true });
-                startCalculation();
-              }
-            : (e) => {
-                e.preventDefault();
-                startCalculation();
-              }
-        }
+        onSubmit={(e) => {
+          e.preventDefault();
+          startCalculation(isRunning ? { abort: true } : undefined);
+        }}
       >
         <div
           ref={containerRef}
@@ -273,21 +265,7 @@ export const KaprekarNumberContent = () => {
               </RunButton>
             </p>
             <p className="w640:mt-6 mt-2">
-              <RunButton
-                type="submit"
-                onClick={
-                  isRunning
-                    ? (e) => {
-                        e.preventDefault();
-                        startCalculation({ abort: true });
-                      }
-                    : (e) => {
-                        e.preventDefault();
-                        startCalculation();
-                      }
-                }
-                aria-live="polite"
-              >
+              <RunButton type="submit" aria-live="polite">
                 {isRunning ? '中断する' : '計算する'}
               </RunButton>
             </p>
