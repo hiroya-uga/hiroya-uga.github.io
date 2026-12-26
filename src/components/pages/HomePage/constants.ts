@@ -72,7 +72,7 @@ export const photoDataList: PhotoData[] = [
     height: 1278,
   },
   {
-    src: '/images/main-shimokitazawa-bike.webp',
+    src: '/images/dsc-9506.webp',
     alt: 'ツタに覆われた壁と白いドアの前に、黄色い折りたたみ自転車が停めてある。',
     caption: '自転車（下北沢・東京）',
     description: 'AF-S Nikkor 50mm f/1.8G + Nikon D7200',
@@ -83,7 +83,7 @@ export const photoDataList: PhotoData[] = [
     height: 1280,
   },
   {
-    src: '/images/main-ryugu.webp',
+    src: '/images/dsc-4887.webp',
     alt: '洞窟のアーチの向こうに青い海が見え、波が打ち寄せている。',
     caption: '龍宮窟（下田・静岡）',
     description: 'AF-S Nikkor 50mm f/1.8G + Nikon D7200',
@@ -178,7 +178,7 @@ export const photoDataList: PhotoData[] = [
     height: 1277,
   },
   {
-    src: '/images/main-tsutsujigaoka.webp',
+    src: '/images/dsc-3639.webp',
     alt: '夕日に照らされて金色に光る、何本もの線路と架線。',
     caption: 'つつじヶ丘駅（調布・東京）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
@@ -255,7 +255,7 @@ export const photoDataList: PhotoData[] = [
     height: 1278,
   },
   {
-    src: '/images/main-ushinshiro.webp',
+    src: '/images/dsc-4520.webp',
     alt: '茶畑の中で、日の光を浴びて満開に咲く大きな桜の木。背景の森は暗く沈んでいる。',
     caption: '牛代 みずめ桜（島田・静岡）',
     description: 'Tamron SP 24-70mm F/2.8 Di VC USD G2 (Model A032) + FTZ + Nikon Z 6',
