@@ -16,6 +16,13 @@ export default function Page() {
       <div className="mt-22">
         <NoteBox type="note" title="カプレカ数の例">
           <table className={styles.table}>
+            <thead className="sr-only">
+              <tr>
+                <th scope="col">桁数</th>
+                <th scope="col">カプレカ数</th>
+                <th scope="col">個数</th>
+              </tr>
+            </thead>
             <tbody>
               <tr>
                 <th scope="row">3桁のカプレカ数</th>
@@ -29,7 +36,7 @@ export default function Page() {
               </tr>
               <tr>
                 <th scope="row">5桁のカプレカ数</th>
-                <td>null</td>
+                <td>なし</td>
                 <td>0個</td>
               </tr>
               <tr>
@@ -39,13 +46,8 @@ export default function Page() {
               </tr>
               <tr>
                 <th scope="row">7桁のカプレカ数</th>
-                <td>null</td>
+                <td>なし</td>
                 <td>0個</td>
-              </tr>
-              <tr>
-                <th scope="row">8桁のカプレカ数</th>
-                <td>97508421</td>
-                <td>1個</td>
               </tr>
               <tr>
                 <th scope="row">8桁のカプレカ数</th>
@@ -85,7 +87,7 @@ export default function Page() {
               <tr>
                 <th scope="row">15桁のカプレカ数</th>
                 <td>864333197666532、555549999944445</td>
-                <td>1個</td>
+                <td>2個</td>
               </tr>
             </tbody>
           </table>

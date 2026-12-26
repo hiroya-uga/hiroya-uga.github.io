@@ -11,6 +11,7 @@ import { ArticleCategoryPage } from '@/components/pages/ArticlesCategoryPage';
 import { ArticleYearOrSubCategoryPage } from '@/components/pages/ArticleYearOrSubCategoryPage';
 import { JsonLd } from '@/components/structures/JsonLd';
 import { getArticleMarkdownFilePath } from '@/utils/get-article-markdown-file-path';
+import { createExcerptFromHtml } from '@/utils/html-excerpt';
 import { objectKeys } from '@/utils/object-utils';
 import { notFound } from 'next/navigation';
 
@@ -249,8 +250,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   );
 
   const title = `${post.meta.title.replaceAll('\n', '')} | ${categoryName} | ${SITE_NAME}`;
-  const description =
-    `【${categoryName}】` + (post.meta.description ?? (await post.content).replace(/<[^>]+>/g, '').slice(0, 120) + '…');
+  const description = `【${categoryName}】` + (post.meta.description ?? createExcerptFromHtml(await post.content, 120));
 
   return {
     title,

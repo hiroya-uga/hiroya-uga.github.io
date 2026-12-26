@@ -368,7 +368,7 @@ export const SEO: Record<
       'An alt Decision Treeを参考に作られた、画像の代替テキストと呼ばれるalt属性値を決める手助けをする２択チャートです。',
   },
   '/tools/character-count': {
-    title: '文字数カウント',
+    title: '文字数カウント（原稿用紙換算つき）',
     description: '文章の文字数をカウントするツールです。原稿用紙換算、段落数も確認できます。',
   },
   '/tools/contrast-checker': {
@@ -431,10 +431,10 @@ export const SEO: Record<
     locale: 'en_US',
   },
   '/tools/kaprekar-number': {
-    title: 'Kaprekar Number Playground',
-    afterSubTitle: 'カプレカ数（カプレカルーチン）に至るまでの計算テスト',
+    title: 'カプレカ数の計算ツール',
+    afterSubTitle: '3〜15桁のカプレカ数一覧つき（Kaprekar Number Playground）',
     description:
-      'カプレカ数のテストができます。\nある整数を大きい順と小さい順に並べ替えてから、大きい数から小さい数を引いたとき、その結果が元の整数と同じになる値をカプレカ数といいます。入力した数字が特定の値を繰り返すようになる様子を確認してみましょう。',
+      'カプレカ数を計算して確かめられるツールです。3桁は495、4桁は6174、6桁は549945と631764。3〜15桁のカプレカ数の一覧も載せています。\nある整数を大きい順と小さい順に並べ替えてから、大きい数から小さい数を引いたとき、その結果が元の整数と同じになる値をカプレカ数といいます。入力した数字が特定の値を繰り返すようになる様子を確認してみましょう。',
   },
   '/tools/keyboard-event': {
     title: 'KeyboardEvent Playground',

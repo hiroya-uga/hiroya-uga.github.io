@@ -1,5 +1,5 @@
 ---
-title: '製作手法、ヅクとムク。'
+title: "箱根寄木細工の\n製作手法、ヅクとムク。"
 ogImage: './09-03-yosegi/thumb.jpg'
 publishedAt: '2025-09-04T08:49:08+09:00'
 topics: [日記, 旅行, 箱根]
