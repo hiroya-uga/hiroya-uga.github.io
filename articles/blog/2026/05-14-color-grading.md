@@ -2,6 +2,7 @@
 title: "わたくし、\n写真のカラーグレーディングを\n覚えましたわ！"
 ogImage: './05-14-color-grading/thumb.jpg'
 publishedAt: '2026-05-14T12:22:22+09:00'
+updatedAt: '2026-12-26T21:30:19+09:00'
 topics: [カメラ機材, 学習レポート]
 ---
 

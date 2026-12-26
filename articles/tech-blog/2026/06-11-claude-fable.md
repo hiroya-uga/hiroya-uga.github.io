@@ -1,6 +1,7 @@
 ---
 title: "Claude Fable 5\n（フェイブル）にちなんだ\n口調のカスタムがおもしろい"
 publishedAt: '2026-06-11T04:25:00+09:00'
+updatedAt: '2026-12-26T21:50:38+09:00'
 topics: [AI, 雑記]
 dependencies: 'Claude Code'
 proficiencyLevel: 'Beginner'

@@ -1,7 +1,7 @@
 ---
 title: "Claude Codeが考えてる時に\n出力される「Pondering」などの\n文字列はスピナーワードというらしい。"
 publishedAt: '2026-03-06T11:25:04+09:00'
-updatedAt: '2026-03-09T19:59:26+09:00'
+updatedAt: '2026-12-26T21:50:38+09:00'
 topics: [AI, 雑記]
 dependencies: 'Claude Code'
 proficiencyLevel: 'Beginner'

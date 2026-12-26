@@ -2,6 +2,7 @@
 title: "3Dプリンタ製の\nボーチャードC93を\n缶スプレーで塗装しました"
 ogImage: './10-01-borchardt-c93/thumb.jpg'
 publishedAt: '2026-10-01T18:54:19+09:00'
+updatedAt: '2026-12-26T21:50:38+09:00'
 topics: [トイガン, モデルガン, 3Dプリンタ, 塗装]
 ---
 
