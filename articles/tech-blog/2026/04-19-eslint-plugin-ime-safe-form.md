@@ -60,6 +60,8 @@ inputElement.addEventListener('keydown', (event) => {
 
 [^2]: 古いSafariでは`compositionend`イベントが`keydown`より先に発火してしまう。IME変換中は`keyCode`が常に`229`になるという仕様を利用することで、Safariでも正しく判定できる。参考：[Element: keydown event - MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event#keydown_events_with_ime)
 
+※ IME変換中に`keydown`イベントの`isComposing`がどう変わるか気になる方は、ぜひ[KeyboardEvent Playground](/tools/keyboard-event/)の「テスト用テキストフィールド」をご利用ください。
+
 ## ESLintプラグイン
 
 普段IMEを利用しているなら別ですが、英語圏などの非IMEユーザがこの問題に気づくのは難しいでしょう。というわけでESLintプラグインを用意しました。

@@ -26,6 +26,25 @@ const removeNewlines = (object: ObjectValue): ObjectValue => {
   );
 };
 
+/**
+ * 自サイトのページ URL に末尾スラッシュを補い、canonical と同じ形にする。
+ * 拡張子のあるファイル URL と外部 URL はそのまま返す。
+ */
+const toCanonicalPageUrl = (url: string): string => {
+  if (url.startsWith(`${URL_ORIGIN}/`) === false) {
+    return url;
+  }
+
+  const { pathname, search, hash } = new URL(url);
+  const lastSegment = pathname.split('/').at(-1) ?? '';
+
+  if (pathname.endsWith('/') || lastSegment.includes('.')) {
+    return url;
+  }
+
+  return `${URL_ORIGIN}${pathname}/${search}${hash}`;
+};
+
 const buildBreadcrumbJsonLd = (items: BreadcrumbItem[]): WithContext<BreadcrumbList> => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -43,8 +62,8 @@ interface Props {
 }
 
 export const JsonLd = ({ data, breadcrumbs }: Readonly<Props>) => {
-  const sanitized = removeNewlines(data);
-  const dataUrl = typeof data.url === 'string' ? data.url : undefined;
+  const dataUrl = typeof data.url === 'string' ? toCanonicalPageUrl(data.url) : undefined;
+  const sanitized = removeNewlines(dataUrl === undefined ? data : { ...data, url: dataUrl });
   const pathname = dataUrl ? dataUrl.replace(URL_ORIGIN, '').replace(/\/$/, '') : undefined;
   const resolvedBreadcrumbs = breadcrumbs ?? (pathname ? buildBreadcrumbsFromPath(pathname) : undefined);
 

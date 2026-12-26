@@ -9,7 +9,7 @@ interface Props {
 export const LangSwitchLink = ({ lang }: Readonly<Props>) => {
   if (lang === 'ja') {
     return (
-      <Link href="./en" lang="en" hrefLang="en">
+      <Link href="./en/" lang="en" hrefLang="en">
         * View in English
       </Link>
     );

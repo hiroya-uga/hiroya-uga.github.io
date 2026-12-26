@@ -11,7 +11,7 @@ proficiencyLevel: 'Beginner'
 
 ⚠️ **そのはずでした。** しかし、執筆している間に話が変わってしまったかもしれません。
 
-詳細：[一部のUIが`appearance: base;`時は`cursor: pointer;`になる](/articles/tech-blog/2026/11-09-css-cursor-pointer-02)
+詳細：[一部のUIが`appearance: base;`時は`cursor: pointer;`になる](/articles/tech-blog/2026/11-09-css-cursor-pointer-02/)
 
 ---
 

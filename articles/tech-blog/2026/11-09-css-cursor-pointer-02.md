@@ -7,7 +7,7 @@ proficiencyLevel: 'Beginner'
 
 <!-- textlint-disable ja-technical-writing/ja-no-weak-phrase -->
 
-[リンクでないUIならば、カーソルを指ポインタにするべきではない。](/articles/tech-blog/2026/11-09-css-cursor-pointer-01)という記事を書いている最中に、こんなニュースが飛び込んできました。
+[リンクでないUIならば、カーソルを指ポインタにするべきではない。](/articles/tech-blog/2026/11-09-css-cursor-pointer-01/)という記事を書いている最中に、こんなニュースが飛び込んできました。
 
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">The debate is over, and evil has won.
 
@@ -83,7 +83,7 @@ npmで配布されているモジュールでは`pointer`が圧倒的に多い�
 
 ## それでも、CSSWGの決定は受け入れよう
 
-[リンクでないUIならば、カーソルを指ポインタにするべきではない。](/articles/tech-blog/2026/11-09-css-cursor-pointer-01)の記事内で紹介しているCodePenには含めませんでしたが、実はすでにリンクでなくても指ポインタになる例外が存在します。
+[リンクでないUIならば、カーソルを指ポインタにするべきではない。](/articles/tech-blog/2026/11-09-css-cursor-pointer-01/)の記事内で紹介しているCodePenには含めませんでしたが、実はすでにリンクでなくても指ポインタになる例外が存在します。
 
 当時の状況を考えると、画像で表現されたボタンの多くが押せると認識しづらかったためでしょうか。`input[type="image"]`は送信ボタンとして振る舞うにもかかわらず、たいていのブラウザCSSでは指ポインタになります。
 
