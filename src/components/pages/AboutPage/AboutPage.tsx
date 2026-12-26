@@ -39,8 +39,8 @@ export const AboutPage = () => {
         ]}
       />
 
-      <div className="w640:grid w640:grid-cols-[33%_1fr] w640:items-start w640:gap-6">
-        <div className="w640:sticky w640:top-0">
+      <div className="w640:grid w640:grid-cols-[33%_1fr] w640:items-start w640:gap-6 wrap-anywhere">
+        <div className="w640:sticky w640:top-0 [word-break:auto-phrase]">
           <Heading level={2} keepUseMarginTop>
             管理人について
           </Heading>
