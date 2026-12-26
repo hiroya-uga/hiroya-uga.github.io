@@ -28,8 +28,9 @@ export const PageTitle = ({
   shouldShowOtherLanguageLink = false,
 }: Readonly<Props>) => {
   const hasSubtitle = Boolean(previous || following);
+  const hasDescription = (description ?? '') !== '' || (children !== null && children !== undefined);
   return (
-    <div className="w640:mb-20 w320:break-normal mb-14 break-all">
+    <div className="w640:mb-20 wrap-anywhere w640:[word-break:auto-phrase] mb-14">
       <h1
         className={clsx([
           hasSubtitle
@@ -70,13 +71,17 @@ export const PageTitle = ({
       )}
 
       <div className="w640:text-base text-sm">
-        {description?.split('\n').map((description) => {
-          return <p key={description}>{description}</p>;
-        })}
-        {children}
+        {hasDescription && (
+          <div className="w640:text-balance">
+            {description?.split('\n').map((description) => {
+              return <p key={description}>{description}</p>;
+            })}
+            {children}
+          </div>
+        )}
 
         {shouldShowPrivacyPolicyMessage && (
-          <p className="mt-[0.75lh] flex gap-1 text-sm">
+          <p className="gap-4PX mt-[0.75lh] grid grid-cols-[auto_1fr] text-sm">
             <span>{lang === 'ja' ? '※' : '*'}</span>
             <small>
               <PrivacyPolicyMessage lang={lang} />

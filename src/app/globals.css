@@ -600,6 +600,7 @@
   caption,
   th,
   td,
+  label,
   summary {
     word-break: auto-phrase;
   }

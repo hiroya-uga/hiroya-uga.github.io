@@ -191,12 +191,10 @@ export const KaprekarNumberContent = () => {
             <div className="mb-6">
               <p className={styles.inputWrapper}>
                 <label className="text-sm text-[#bebebe]">
-                  <span className="max-w-content mx-auto mb-2 block">
-                    0以上の好きな整数を半角数字で入力してください。
-                  </span>
+                  <span className="mb-2 block">0以上の好きな整数を半角数字で入力してください。</span>
                   <input
                     ref={inputRef}
-                    className="-mx-6 block w-[calc(100%+3rem)] rounded-lg bg-transparent px-[8px] py-4 text-center text-[min(10vw,50px)] text-[#f1f1f1] caret-[#f1f1f1] placeholder:text-[#575757]"
+                    className="px-8PX py-16PX block w-full rounded-lg bg-transparent text-center text-[min(10vw,50px)] text-[#f1f1f1] caret-[#f1f1f1] placeholder:text-[#575757]"
                     placeholder="168"
                     inputMode="numeric"
                     value={tryValue}
@@ -214,7 +212,7 @@ export const KaprekarNumberContent = () => {
               </p>
             </div>
 
-            <div className="@container">
+            <div className="@container text-center">
               <p
                 role="alert"
                 className="min-h-lh @content:w-full max-w-content mx-auto w-fit text-[#ffa7a7] transition-opacity empty:opacity-0"
