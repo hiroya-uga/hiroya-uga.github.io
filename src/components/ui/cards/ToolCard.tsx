@@ -68,12 +68,17 @@ export const ToolCard = ({ pageTitle, pathname, description, jobRoles = [], trun
     <ClickableArea
       as="div"
       className={clsx([
-        'bg-secondary group relative flex flex-col items-start rounded-lg px-3 pr-12 shadow-md transition-shadow duration-300 hover:shadow-lg',
-        truncate ? 'w640:px-3.5 w640:py-2.5 py-3' : 'w640:p-4 gap-2 py-2',
+        'wrap-anywhere bg-secondary px-12PX pr-48PX group relative flex flex-col items-start rounded-lg shadow-md transition-shadow duration-300 hover:shadow-lg',
+        truncate ? 'w640:px-14PX w640:py-10PX py-12PX' : 'w640:p-16PX py-8PX gap-8PX',
       ])}
       defaultClickable={linkAreaId}
     >
-      <dt className={clsx([truncate ? 'pr-1' : 'px-1', /^[a-zA-Z\s-]+$/.test(pageTitle) || 'text-balance'])}>
+      <dt
+        className={clsx([
+          truncate ? 'pr-4PX' : 'px-4PX',
+          /^[a-zA-Z\s-]+$/.test(pageTitle) ? '' : '[word-break:auto-phrase]',
+        ])}
+      >
         <Link
           href={pathname}
           id={linkAreaId}
@@ -85,8 +90,8 @@ export const ToolCard = ({ pageTitle, pathname, description, jobRoles = [], trun
           {truncate ? <span className={clsx(['max-w-full truncate'])}>{pageTitle}</span> : pageTitle}
           <span
             className={clsx([
-              truncate ? '' : 'w640:mb-1',
-              'w640:relative w640:ml-1 w640:right-0 w640:align-middle w640:inline-block w640:size-3 w640:group-hover:transform-none absolute inset-y-0 right-3 my-auto block size-4 transition-transform duration-300 group-hover:translate-x-1',
+              truncate ? '' : 'w640:mb-4PX',
+              'w640:relative w640:ml-4PX w640:right-0 w640:align-middle w640:inline-block w640:size-12PX w640:group-hover:transform-none right-12PX size-16PX group-hover:translate-x-4PX absolute inset-y-0 my-auto block transition-transform duration-300',
             ])}
           >
             <SvgIcon name="arrow-right" alt="" />
