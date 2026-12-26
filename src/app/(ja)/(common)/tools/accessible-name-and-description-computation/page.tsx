@@ -1,13 +1,23 @@
 import { useId } from 'react';
 
 import { AccessibleNameAndDescriptionComputation } from '@/app/(ja)/(common)/tools/accessible-name-and-description-computation/Client';
+import { JsonLd } from '@/components/structures/JsonLd';
 import { PageTitle } from '@/components/structures/PageTitle';
 import { ShareSection } from '@/components/structures/ShareSection';
 import { TextLink } from '@/components/ui/buttons/TextLink';
 import { DiscList } from '@/components/ui/lists/DiscList';
+import { DEFAULT_JSON_LD, URL_ORIGIN } from '@/constants/meta';
 import { getMetadata } from '@/utils/get-metadata';
 
 export const metadata = getMetadata('/tools/accessible-name-and-description-computation');
+
+const jsonLd = {
+  ...DEFAULT_JSON_LD,
+  '@type': 'WebApplication',
+  name: metadata.pageTitle,
+  description: metadata.description,
+  url: `${URL_ORIGIN}/tools/accessible-name-and-description-computation`,
+};
 
 export default function Page() {
   const anchorLinkId = useId();
@@ -15,6 +25,7 @@ export default function Page() {
 
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageTitle title={metadata.pageTitle}>
         <p className="mb-2">
           <b>アクセシブルな名前および説明</b>がどう計算されるかをテストするためのページです。

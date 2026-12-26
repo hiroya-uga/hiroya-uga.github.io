@@ -1,6 +1,8 @@
 import { KaprekarNumberContent } from '@/app/(ja)/(wide-content)/tools/kaprekar-number/Client';
+import { JsonLd } from '@/components/structures/JsonLd';
 import { PageTitle } from '@/components/structures/PageTitle';
 import { NoteBox } from '@/components/ui/boxes/NoteBox';
+import { DEFAULT_JSON_LD, URL_ORIGIN } from '@/constants/meta';
 import { getMetadata } from '@/utils/get-metadata';
 
 import styles from '@/app/(ja)/(wide-content)/tools/kaprekar-number/page.module.css';
@@ -8,9 +10,18 @@ import { ShareSection } from '@/components/structures/ShareSection';
 
 export const metadata = getMetadata('/tools/kaprekar-number');
 
+const jsonLd = {
+  ...DEFAULT_JSON_LD,
+  '@type': 'WebApplication',
+  name: metadata.pageTitle,
+  description: metadata.description,
+  url: `${URL_ORIGIN}/tools/kaprekar-number`,
+};
+
 export default function Page() {
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageTitle title={metadata.pageTitle} description={metadata.description} following={metadata.following} />
       <KaprekarNumberContent />
       <div className="mt-22">

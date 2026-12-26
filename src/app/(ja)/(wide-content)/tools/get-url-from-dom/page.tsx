@@ -1,14 +1,25 @@
 import { GetUrlFromDOMContent } from '@/app/(ja)/(wide-content)/tools/get-url-from-dom/Client';
+import { JsonLd } from '@/components/structures/JsonLd';
 import { PageTitle } from '@/components/structures/PageTitle';
 import { ShareSection } from '@/components/structures/ShareSection';
 import { Heading } from '@/components/ui/headings/Heading';
+import { DEFAULT_JSON_LD, URL_ORIGIN } from '@/constants/meta';
 import { getMetadata } from '@/utils/get-metadata';
 
 export const metadata = getMetadata('/tools/get-url-from-dom');
 
+const jsonLd = {
+  ...DEFAULT_JSON_LD,
+  '@type': 'WebApplication',
+  name: metadata.pageTitle,
+  description: metadata.description,
+  url: `${URL_ORIGIN}/tools/get-url-from-dom`,
+};
+
 export default function Page() {
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageTitle title={metadata.pageTitle} description={metadata.description} shouldShowPrivacyPolicyMessage />
       <GetUrlFromDOMContent />
 

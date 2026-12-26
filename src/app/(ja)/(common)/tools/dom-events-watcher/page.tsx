@@ -1,18 +1,29 @@
 import { useId } from 'react';
 
 import { DOMEventWatcherContent } from '@/app/(ja)/(common)/tools/dom-events-watcher/Client';
+import { JsonLd } from '@/components/structures/JsonLd';
 import { PageTitle } from '@/components/structures/PageTitle';
 import { ShareSection } from '@/components/structures/ShareSection';
 import { DOM_EVENTS_CONTAINER_ID } from '@/constants/id';
+import { DEFAULT_JSON_LD, URL_ORIGIN } from '@/constants/meta';
 import { getMetadata } from '@/utils/get-metadata';
 
 export const metadata = getMetadata('/tools/dom-events-watcher');
+
+const jsonLd = {
+  ...DEFAULT_JSON_LD,
+  '@type': 'WebApplication',
+  name: metadata.pageTitle,
+  description: metadata.description,
+  url: `${URL_ORIGIN}/tools/dom-events-watcher`,
+};
 
 export default function Page() {
   const id = useId();
 
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageTitle title={metadata.pageTitle}>
         <p className="mb-6">
           このページの
