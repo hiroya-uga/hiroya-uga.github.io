@@ -136,7 +136,7 @@ export const photoDataList: PhotoData[] = [
     height: 969,
   },
   {
-    src: '/images/main-umayabashi.webp',
+    src: '/images/dsc-5054.webp',
     alt: '夜の厩橋のアーチと、電車が残した光の軌跡。奥にライトアップされた東京スカイツリーが見える。',
     caption: '厩橋（浅草橋・東京）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
@@ -244,7 +244,7 @@ export const photoDataList: PhotoData[] = [
     height: 1278,
   },
   {
-    src: '/images/main-akihabara.webp',
+    src: '/images/dsc-4938.webp',
     alt: '夜、ステッカーがたくさん貼られた電柱。背後にビルのエスカレーターの明かりがぼやけて見える。',
     caption: 'JR秋葉原駅 電気街口（秋葉原・東京）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
@@ -276,7 +276,7 @@ export const photoDataList: PhotoData[] = [
     height: 1278,
   },
   {
-    src: '/images/main-c97.webp',
+    src: '/images/img-7805.webp',
     alt: '青空の下、東京ビッグサイトの前で大勢の人がこぶしを突き上げている。手前の腕には「4th day」のリストバンド。',
     caption: '東京ビッグサイト（有明・東京）',
     description: 'iPhone XS Max',
