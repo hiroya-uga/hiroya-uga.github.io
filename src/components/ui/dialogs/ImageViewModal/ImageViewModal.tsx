@@ -74,11 +74,11 @@ export const ImageViewModal = ({ images, currentIndex, handleClose, handleNaviga
       <div className="px-8PX pt-12PX grid grid-cols-[1fr_auto] items-center">
         <p
           aria-hidden="true"
-          className="w640:px-8PX text-sm text-[#585858] dark:text-[#b3b3b3]"
+          className="w640:px-8PX pointer-events-none text-sm text-[#585858] dark:text-[#b3b3b3]"
           onClick={(e) => e.stopPropagation()}
         >
-          <span className="font-mono">{`[${String(currentIndex + 1).padStart(2, '0')}/${total}] `}</span>
-          <span className="w640:inline-block block tabular-nums">{` ${photo.date} ${photo.caption}`}</span>
+          <span className="pointer-events-auto font-mono">{`[${String(currentIndex + 1).padStart(2, '0')}/${total}] `}</span>
+          <span className="w640:inline-block pointer-events-auto block w-fit tabular-nums">{` ${photo.date} ${photo.caption}`}</span>
         </p>
         <p>
           <button
@@ -160,11 +160,14 @@ export const ImageViewModal = ({ images, currentIndex, handleClose, handleNaviga
         aria-atomic="true"
         id={id}
       >
-        <div onClick={(e: React.MouseEvent<HTMLDivElement>) => e.stopPropagation()}>
+        <div className="pointer-events-none" onClick={(e: React.MouseEvent<HTMLDivElement>) => e.stopPropagation()}>
           <p className="sr-only" id={`${id}-summary`}>
             {`${total}枚中${currentIndex + 1}枚目 ${photo.date} ${photo.caption}`}
           </p>
-          <p className="w640:block grid min-h-[2lh] items-end" id={`${id}-description`}>
+          <p
+            className="w640:block pointer-events-auto mx-auto grid min-h-[2lh] w-fit items-end"
+            id={`${id}-description`}
+          >
             {photo.description}
           </p>
         </div>
