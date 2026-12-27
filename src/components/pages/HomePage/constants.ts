@@ -276,14 +276,14 @@ export const photoDataList: PhotoData[] = [
     height: 1278,
   },
   {
-    src: '/main-c97.webp',
+    src: '/images/main-c97.webp',
     alt: '青空の下、東京ビッグサイトの前で大勢の人がこぶしを突き上げている。手前の腕には「4th day」のリストバンド。',
     caption: '東京ビッグサイト（有明・東京）',
     description: 'iPhone XS Max',
     instagram: 'B6u8koWnH_-',
     date: '2019.12.31',
-    width: 1440,
-    height: 960,
+    width: 1920,
+    height: 1280,
   },
   {
     src: '/images/main-venus-fort.webp',
