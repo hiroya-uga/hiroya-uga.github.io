@@ -128,7 +128,7 @@ export const ImageViewModal = ({ images, currentIndex, handleClose, handleNaviga
             height={photo.height}
             priority
             className={clsx([
-              'relative mx-auto h-auto max-h-[calc(100dvh-12rem)] min-h-0 max-w-full object-contain transition-opacity',
+              'relative mx-auto size-auto max-h-[calc(100dvh-12rem)] min-h-0 max-w-full object-contain transition-opacity',
               isLoading && 'opacity-0',
             ])}
             style={{ viewTransitionName: IMAGE_MODAL_VIEW_TRANSITION_NAME }}
