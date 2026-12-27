@@ -38,7 +38,7 @@ export const photoDataList: PhotoData[] = [
     height: 2039,
   },
   {
-    src: '/images/main-motor-bike-at-koenji.webp',
+    src: '/images/dsc-4259.webp',
     alt: '夕暮れの道路脇に、赤色灯を灯した白バイが停まっている。',
     caption: '白バイ（高円寺・東京）',
     description: 'Tamron SP 24-70mm F/2.8 Di VC USD G2 (Model A032) + FTZ + Nikon Z 6',
@@ -60,7 +60,7 @@ export const photoDataList: PhotoData[] = [
     height: 1277,
   },
   {
-    src: '/images/main-shinjuku-public-phones.webp',
+    src: '/images/dsc-3742.webp',
     alt: '夜、緑色の公衆電話ボックスが3台並んでいる。',
     caption: '公衆電話ボックス（新宿・東京）',
     description: 'AF-S Nikkor 50mm f/1.8G + FTZ + Nikon Z 6',
@@ -71,7 +71,7 @@ export const photoDataList: PhotoData[] = [
     height: 1278,
   },
   {
-    src: '/images/main-c97-02.webp',
+    src: '/images/dsc-2230.webp',
     alt: '夕焼けの中で停泊する客船。背後に高層ビルと観覧車、空には大きな雲が広がる。',
     caption: '有明客船ターミナル（有明・東京）',
     description: 'Tamron 17-35mm F/2.8-4 Di OSD (Model A037) + FTZ + Nikon Z 6',
@@ -104,7 +104,7 @@ export const photoDataList: PhotoData[] = [
     height: 1280,
   },
   {
-    src: '/images/main-shinjuku-big-under.webp',
+    src: '/images/dsc-7824.webp',
     alt: '夜の新宿。ネオンの看板が並ぶ通りと鉄道の高架、行き交う車の光。',
     caption: '新宿大ガード（新宿・東京）',
     description: 'Tamron SP 24-70mm F/2.8 Di VC USD G2 (Model A032) + Nikon D7200',
@@ -115,7 +115,7 @@ export const photoDataList: PhotoData[] = [
     height: 1280,
   },
   {
-    src: '/images/main-tokyo-tower.webp',
+    src: '/images/dsc-8188.webp',
     alt: '夜、オレンジ色にライトアップされた東京タワーの鉄骨を真下から見上げている。',
     caption: '東京タワー（芝公園・東京）',
     description: 'Tamron SP 24-70mm F/2.8 Di VC USD G2 (Model A032) + Nikon D7200',
@@ -306,7 +306,7 @@ export const photoDataList: PhotoData[] = [
     height: 1280,
   },
   {
-    src: '/images/main-venus-fort.webp',
+    src: '/images/dsc-1827.webp',
     alt: '青空を背に、赤と白の骨組みにカラフルなゴンドラが並ぶ大観覧車を見上げている。',
     caption: 'ヴィーナスフォート（お台場・東京）',
     description: 'Tamron 17-35mm F/2.8-4 Di OSD (Model A037) + FTZ + Nikon Z 6',
@@ -316,7 +316,7 @@ export const photoDataList: PhotoData[] = [
     height: 1278,
   },
   {
-    src: '/images/main-nact.webp',
+    src: '/images/dsc-1421.webp',
     alt: '銀色の大きな傘立てラックに、番号が書かれた黄色い札が何列も並んでいる。',
     caption: '国立新美術館（六本木・東京）',
     description: 'Tamron SP 24-70mm F/2.8 Di VC USD G2 (Model A032) + FTZ + Nikon Z 6',
