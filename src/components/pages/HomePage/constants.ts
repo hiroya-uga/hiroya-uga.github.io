@@ -136,14 +136,14 @@ export const photoDataList: PhotoData[] = [
     height: 1280,
   },
   {
-    src: '/images/main-c96.webp',
+    src: '/images/img-4788.webp',
     alt: '積乱雲が浮かぶ青空に、小さく飛行機が飛んでいる。',
     caption: '東京ビッグサイト（有明・東京）',
     description: 'AF-S Nikkor 50mm f/1.8G + Nikon D7200',
     flickr: 'https://flic.kr/p/2s2VToA',
     date: '2019.08.11',
-    width: 1453,
-    height: 969,
+    width: 1460,
+    height: 730,
   },
   {
     src: '/images/dsc-5054.webp',
