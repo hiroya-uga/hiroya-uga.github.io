@@ -3,6 +3,8 @@ import { ImageData } from '@/components/ui/dialogs/ImageViewModal';
 export type PhotoData = ImageData & {
   instagram?: string;
   flickr?: string;
+  objectPosition?: string;
+  objectFit?: 'contain';
 };
 
 export const photoDataList: PhotoData[] = [
@@ -36,6 +38,7 @@ export const photoDataList: PhotoData[] = [
     date: '2021.07.27',
     width: 1357,
     height: 2039,
+    objectPosition: '50% 100%',
   },
   {
     src: '/images/dsc-4259.webp',
@@ -133,6 +136,7 @@ export const photoDataList: PhotoData[] = [
     date: '2019.08.11',
     width: 1460,
     height: 730,
+    objectFit: 'contain',
   },
   {
     src: '/images/dsc-5054.webp',

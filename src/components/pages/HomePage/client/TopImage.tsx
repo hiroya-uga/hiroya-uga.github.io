@@ -183,6 +183,7 @@ export const TopImage = ({ galleryId, galleryToggleButtonRef, galleryState, setG
                   shouldShowImage ? 'opacity-100' : 'opacity-0',
                   shouldShowImage ? 'visible' : 'invisible',
                 ])}
+                style={{ objectFit: photoData.objectFit, objectPosition: photoData.objectPosition }}
                 aria-describedby={captionId}
                 fetchPriority="high"
                 priority
