@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatHexString, formatUrl } from '@/utils/formatter';
+import { formatHexString, formatUrl, getDotDateString, getIsoDateString } from '@/utils/formatter';
 
 describe('formatHexString', () => {
   it('6桁の16進数を小文字のhexカラー文字列に整形する', () => {
@@ -58,5 +58,26 @@ describe('formatUrl', () => {
 
   it('queryとhashを両方指定した場合は?クエリ#ハッシュの順で結合する', () => {
     expect(formatUrl({ pathname: '/about', query: 'card=open', hash: 'section1' })).toBe('/about?card=open#section1');
+  });
+});
+
+describe('getDotDateString', () => {
+  it('Asia/Tokyo の日付を YYYY.MM.DD に整形する', () => {
+    expect(getDotDateString(new Date('2019-11-30'))).toBe('2019.11.30');
+    expect(getDotDateString(new Date('2024-01-05'))).toBe('2024.01.05');
+  });
+
+  it('UTC では前日でも Asia/Tokyo の日付で整形する', () => {
+    expect(getDotDateString(new Date('2020-03-20T16:00:00Z'))).toBe('2020.03.21');
+  });
+});
+
+describe('getIsoDateString', () => {
+  it('Asia/Tokyo の日付を YYYY-MM-DD に整形する', () => {
+    expect(getIsoDateString(new Date('2019-11-30'))).toBe('2019-11-30');
+  });
+
+  it('UTC では前日でも Asia/Tokyo の日付で整形する', () => {
+    expect(getIsoDateString(new Date('2020-03-20T16:00:00Z'))).toBe('2020-03-21');
   });
 });

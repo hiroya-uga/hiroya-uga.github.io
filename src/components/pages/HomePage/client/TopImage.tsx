@@ -2,6 +2,7 @@
 
 import { Picture } from '@/components/ui/features/Picture';
 import { LoadingIcon } from '@/components/ui/media/LoadingIcon';
+import { getDotDateString, getIsoDateString } from '@/utils/formatter';
 import clsx from 'clsx';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { PhotoData, photoDataList } from '../constants';
@@ -57,7 +58,7 @@ export const TopImage = ({ galleryId, galleryToggleButtonRef, galleryState, setG
         instagram: '';
         caption: string;
         description: string;
-        date: string;
+        date: Date;
       }
     | null
   >(null);
@@ -197,13 +198,12 @@ export const TopImage = ({ galleryId, galleryToggleButtonRef, galleryState, setG
                   if (isMountedRef.current === false) {
                     return;
                   }
-                  const date = new Date();
                   setPhotoData({
                     error: '404 NOT FOUND',
                     instagram: '',
                     caption: 'UNKNOWN',
                     description: 'NO DATA',
-                    date: `${date.getFullYear()}.${date.getMonth() + 1}.${date.getDate()}`,
+                    date: new Date(),
                   });
                   show();
                 }}
@@ -256,7 +256,12 @@ export const TopImage = ({ galleryId, galleryToggleButtonRef, galleryState, setG
             >
               <span className={clsx(['w640:text-sm', 'text-2xs block truncate'])}>
                 {photoData?.caption}
-                <span className="w640:text-xs text-2xs ml-1 inline-block">{photoData?.date}</span>
+                <time
+                  className="w640:text-xs text-2xs ml-1 inline-block"
+                  dateTime={photoData ? getIsoDateString(photoData.date) : undefined}
+                >
+                  {photoData && getDotDateString(photoData.date)}
+                </time>
               </span>
               <span className={clsx(['w640:text-sm', 'text-2xs block truncate'])}>
                 <Spec spec={photoData?.description ?? 'loading...'} />

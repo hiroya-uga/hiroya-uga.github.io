@@ -4,19 +4,20 @@ import { Picture } from '@/components/ui/features/Picture';
 import { LoadingIcon } from '@/components/ui/media/LoadingIcon';
 import { SvgIcon } from '@/components/ui/media/SvgIcon';
 import { usePortal } from '@/hooks/use-portal';
+import { formattedDateString, getDotDateString, getIsoDateString } from '@/utils/formatter';
 import clsx from 'clsx';
 import { useEffect, useId, useRef, useState } from 'react';
 import { IMAGE_MODAL_VIEW_TRANSITION_NAME } from './utils';
 
-export type ImageData = {
+interface ImageData {
   src: string;
   alt: string;
   caption: string;
   description: string;
-  date: string;
+  date: Date;
   width: number;
   height: number;
-};
+}
 
 interface Props {
   images: ImageData[];
@@ -78,7 +79,7 @@ export const ImageViewModal = ({ images, currentIndex, handleClose, handleNaviga
           onClick={(e) => e.stopPropagation()}
         >
           <span className="pointer-events-auto font-mono">{`[${String(currentIndex + 1).padStart(2, '0')}/${total}] `}</span>
-          <span className="w640:inline-block pointer-events-auto block w-fit tabular-nums">{` ${photo.date} ${photo.caption}`}</span>
+          <span className="w640:inline-block pointer-events-auto block w-fit tabular-nums">{` ${getDotDateString(photo.date)} ${photo.caption}`}</span>
         </p>
         <p>
           <button
@@ -162,7 +163,9 @@ export const ImageViewModal = ({ images, currentIndex, handleClose, handleNaviga
       >
         <div className="pointer-events-none" onClick={(e: React.MouseEvent<HTMLDivElement>) => e.stopPropagation()}>
           <p className="sr-only" id={`${id}-summary`}>
-            {`${total}枚中${currentIndex + 1}枚目 ${photo.date} ${photo.caption}`}
+            {`${total}枚中${currentIndex + 1}枚目 `}
+            <time dateTime={getIsoDateString(photo.date)}>{formattedDateString(photo.date)}</time>
+            {` ${photo.caption}`}
           </p>
           <p
             className="w640:block pointer-events-auto mx-auto grid min-h-[2lh] w-fit items-end"

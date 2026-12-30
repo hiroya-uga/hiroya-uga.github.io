@@ -29,6 +29,30 @@ export const formattedDateString = (date: Date) =>
     .replace('/', '年')
     .replace('/', '月') + '日';
 
+const formatDateTime = (date: Date) => {
+  const parts = new Intl.DateTimeFormat('ja-JP', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    timeZone: 'Asia/Tokyo',
+  }).formatToParts(date);
+  const pick = (type: Intl.DateTimeFormatPartTypes) => parts.find((part) => part.type === type)?.value ?? '';
+
+  return { year: pick('year'), month: pick('month'), day: pick('day') };
+};
+
+export const getDotDateString = (date: Date) => {
+  const { year, month, day } = formatDateTime(date);
+
+  return `${year}.${month}.${day}`;
+};
+
+export const getIsoDateString = (date: Date) => {
+  const { year, month, day } = formatDateTime(date);
+
+  return `${year}-${month}-${day}`;
+};
+
 export const formattedTimeString = (date: Date) =>
   new Intl.DateTimeFormat('ja-JP', {
     hour: '2-digit',
