@@ -6,7 +6,7 @@ import { SvgIcon } from '@/components/ui/media/SvgIcon';
 import { usePortal } from '@/hooks/use-portal';
 import { formattedDateString, getDotDateString, getIsoDateString } from '@/utils/formatter';
 import clsx from 'clsx';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 import { IMAGE_MODAL_VIEW_TRANSITION_NAME } from './utils';
 
 interface ImageData {
@@ -123,16 +123,26 @@ export const ImageViewModal = ({ images, currentIndex, handleClose, handleNaviga
             <LoadingIcon />
           </span>
           <Picture
+            key={photo.src}
             src={photo.src}
             alt={photo.alt}
             width={photo.width}
             height={photo.height}
             priority
             className={clsx([
-              'relative mx-auto size-auto max-h-[calc(100dvh-12rem)] min-h-0 max-w-full object-contain transition-opacity',
-              isLoading && 'opacity-0',
+              // 幅は「表示領域 / 高さに収まる幅 / 原寸」の最小値。枠が写真と同じ比率になるので object-fit の余白が出ない。
+              // max-h は付けない。幅が確定している img に max-h だけ効くと、比率が崩れる。
+              'relative mx-auto h-auto w-[min(100%,calc((100dvh-12rem)*var(--ratio)),var(--native-width)/2)] transition-opacity duration-300',
+              // Picture 側の data-image-status による opacity は base レイヤーなので、ここで上書きして状態を一本化する。
+              isLoading ? 'opacity-0' : 'opacity-100',
             ])}
-            style={{ viewTransitionName: IMAGE_MODAL_VIEW_TRANSITION_NAME }}
+            style={
+              {
+                viewTransitionName: IMAGE_MODAL_VIEW_TRANSITION_NAME,
+                '--ratio': photo.width / photo.height,
+                '--native-width': `${photo.width}px`,
+              } as CSSProperties
+            }
             aria-describedby={['summary', 'description'].map((key) => `${id}-${key}`).join(' ')}
             onClick={(e: React.MouseEvent<HTMLImageElement>) => e.stopPropagation()}
             onLoad={() => setLoadedSrcset((prev) => (prev.has(photo.src) ? prev : new Set(prev).add(photo.src)))}
