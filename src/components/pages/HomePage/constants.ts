@@ -137,7 +137,7 @@ export const photoDataList: PhotoData[] = [
   {
     src: '/images/img-4788.webp',
     alt: '積乱雲が浮かぶ青空に、小さく飛行機が飛んでいる。',
-    caption: '東京ビッグサイト（有明・東京）',
+    caption: '飛行機（東京ビッグサイト・東京）',
     description: 'AF-S Nikkor 50mm f/1.8G + Nikon D7200',
     flickr: 'https://flic.kr/p/2s2VToA',
     date: new Date('2019-08-11'),
@@ -189,8 +189,8 @@ export const photoDataList: PhotoData[] = [
   },
   {
     src: '/images/main-kiryucoco.webp',
-    alt: 'オレンジ色の髪と竜の角を持つキャラクター桐生ココのぬいぐるみが、紅葉とオレンジ色のバラに囲まれている。',
-    caption: '東京ドームシティ（後楽園・東京）',
+    alt: 'オレンジ色の髪と竜の角を持つキャラクターのぬいぐるみが、紅葉とオレンジ色のバラに囲まれている。',
+    caption: 'もちどる桐生ココ（東京ドームシティ・東京）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
     instagram: 'DVGzOthD2Py',
     date: new Date('2023-09-03'),
@@ -233,7 +233,7 @@ export const photoDataList: PhotoData[] = [
   {
     src: '/images/dsc-6323.webp',
     alt: '黄色いひまわりにミツバチがとまろうとしている様子。背景は緑にぼけている。',
-    caption: '花の都公園（山中湖・山梨）',
+    caption: 'ミツバチ（花の都公園・山梨）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
     instagram: 'CE9XGAEHfS9',
     flickr: 'https://flic.kr/p/2sbA3HM',
@@ -266,7 +266,7 @@ export const photoDataList: PhotoData[] = [
   {
     src: '/images/dsc-4938.webp',
     alt: '夜、ステッカーがたくさん貼られた電柱。背後にビルのエスカレーターの明かりがぼやけて見える。',
-    caption: 'JR秋葉原駅 電気街口（秋葉原・東京）',
+    caption: '電柱（秋葉原・東京）',
     description: 'NIKKOR Z 24-70mm f/2.8 S + Nikon Z 6',
     instagram: 'CCzs-IZnC7m',
     flickr: 'https://flic.kr/p/2s7nhft',
@@ -308,7 +308,7 @@ export const photoDataList: PhotoData[] = [
   {
     src: '/images/dsc-1421.webp',
     alt: '銀色の大きな傘立てラックに、番号が書かれた黄色い札が何列も並んでいる。',
-    caption: '国立新美術館（六本木・東京）',
+    caption: '傘立て（国立新美術館・東京）',
     description: 'Tamron SP 24-70mm F/2.8 Di VC USD G2 (Model A032) + FTZ + Nikon Z 6',
     instagram: 'B6LKGmvHqff',
     date: new Date('2019-12-17'),
@@ -328,7 +328,7 @@ export const photoDataList: PhotoData[] = [
   {
     src: '/images/dsc-0295.webp',
     alt: '黄色い縁取りのエスカレーターとガラスの手すりを、上から見下ろしている。',
-    caption: 'リンクスクエア新宿（代々木・東京）',
+    caption: 'エスカレーター（リンクスクエア新宿・東京）',
     description: 'Tamron SP 24-70mm F/2.8 Di VC USD G2 (Model A032) + FTZ + Nikon Z 6',
     instagram: 'B4d9_CPn9M7',
     date: new Date('2019-11-01'),
@@ -338,7 +338,7 @@ export const photoDataList: PhotoData[] = [
   {
     src: '/images/dsc-8787.webp',
     alt: '日没後の青い空の下、ライトアップされたレインボーブリッジと街の明かりが映っている水面が、長秒露光で薄く滑らかになっている。',
-    caption: '富士見橋（豊洲・東京）',
+    caption: 'レインボーブリッジ（豊洲・東京）',
     description: 'Tamron SP 24-70mm F/2.8 Di VC USD G2 (Model A032) + Nikon D7200',
     instagram: 'B3n_xUcn86N',
     flickr: 'https://flic.kr/p/2s1sYN9',
